@@ -451,3 +451,6 @@ function modRoles(M){
 }
 
 renderTodo();
+
+/* En celular, ocultar el botón flotante «Donar» mientras se llena el formulario de intenciones */
+try{const fl=document.querySelector('.flot');new IntersectionObserver(es=>es.forEach(e=>fl.style.visibility=e.isIntersecting?'hidden':''),{threshold:0.05}).observe(document.querySelector('#formInt'))}catch(_){}
