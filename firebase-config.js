@@ -14,4 +14,11 @@
 // };
 //
 // Estos datos no son secretos: la seguridad la dan las reglas de firestore.rules.
-export const firebaseConfig = null;
+export const firebaseConfig = {
+  apiKey: "AIzaSyAKPQZUZR0hIbRPWMzt2dTN47oQW_i733c",
+  authDomain: "catedral-carmen.firebaseapp.com",
+  projectId: "catedral-carmen",
+  storageBucket: "catedral-carmen.firebasestorage.app",
+  messagingSenderId: "348294069938",
+  appId: "1:348294069938:web:853f978f6d910f800093ab"
+};
