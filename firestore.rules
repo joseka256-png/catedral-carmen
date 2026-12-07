@@ -1,0 +1,70 @@
+rules_version = '2';
+// Reglas de seguridad del sitio de la Catedral Nuestra Señora del Carmen.
+// Roles en usuarios/{uid}.rol: 'oficina' o 'soporte'.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function rol() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol;
+    }
+    function personal() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && rol() in ['oficina', 'soporte'];
+    }
+    function soporte() { return personal() && rol() == 'soporte'; }
+
+    // Contenido público del sitio: cualquiera lo lee; la oficina edita lo del día a día y Soporte todo.
+    match /contenido/{seccion} {
+      allow read: if true;
+      allow write: if (soporte() || (personal() && seccion in ['cal', 'intCfg', 'destacada', 'especiales', 'metas']))
+        && request.resource.data.keys().hasOnly(['json', 'actualizado', 'por'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 900000;
+    }
+
+    // Usuarios del panel: solo Soporte los administra.
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || soporte());
+      allow write: if soporte();
+    }
+
+    // Contador de códigos INT-01, INT-02…: solo puede subir de uno en uno.
+    match /contadores/intenciones {
+      allow read: if true;
+      allow create, delete: if soporte();
+      allow update: if request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1;
+    }
+
+    // Intenciones: el público solo puede crear (como 'nueva', sin comprobante); nadie de afuera puede leerlas.
+    match /intenciones/{id} {
+      function datosValidos() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['numero', 'codigo', 'creada', 'tipo', 'por', 'fecha', 'hora', 'solicita',
+                                 'contacto', 'metodo', 'monto', 'origen', 'comprobante', 'estado', 'registradaPor', 'ts'])
+          && d.numero == getAfter(/databases/$(database)/documents/contadores/intenciones).data.n
+          && d.tipo is string && d.tipo.size() > 0 && d.tipo.size() <= 200
+          && d.por is string && d.por.size() > 0 && d.por.size() <= 200
+          && d.solicita is string && d.solicita.size() <= 120
+          && d.contacto is string && d.contacto.size() <= 120
+          && d.fecha is string && d.fecha.size() == 10
+          && d.hora is string && d.hora.size() <= 20
+          && d.origen in ['web', 'oficina']
+          && d.estado in ['nueva', 'confirmada', 'rechazada'];
+      }
+      allow create: if datosValidos() && (
+        personal()
+        || (request.resource.data.origen == 'web'
+            && request.resource.data.estado == 'nueva'
+            && request.resource.data.comprobante == false
+            && request.resource.data.registradaPor == '')
+      );
+      allow read: if personal();
+      allow update: if personal()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'comprobante'])
+        && request.resource.data.estado in ['nueva', 'confirmada', 'rechazada'];
+      allow delete: if soporte();
+    }
+  }
+}
