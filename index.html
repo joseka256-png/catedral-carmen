@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catedral Nuestra Señora del Carmen · Cartago (propuesta demo v3)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400-italic.css">
+<style>
+:root{
+  --vino:#6B2A23; --vino-2:#84382E; --vino-osc:#3F1813;
+  --oro:#B08A45; --oro-claro:#D9C293;
+  --crema:#FAF6F0; --papel:#FFFDFA; --piedra:#F1EADF;
+  --lit:#4B2A66;
+  --tinta:#2B211D; --gris:#6B5F58; --linea:#E3D8C8;
+  --cap:'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  --txt:'EB Garamond', Garamond, Georgia, serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--txt);font-size:19px;line-height:1.6;color:var(--tinta);background:var(--crema)}
+img{max-width:100%;display:block}
+a{color:var(--vino)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.cap{font-family:var(--cap);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--oro);font-weight:600}
+
+.demo{background:var(--vino-osc);color:#EEDFCF;font-size:15px;text-align:center;padding:7px 16px}
+.demo b{color:var(--oro-claro);font-weight:500}
+.demo a{color:var(--oro-claro)}
+
+/* encabezado */
+header{position:sticky;top:0;z-index:40;background:var(--papel);border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;gap:28px;height:112px}
+.logo img{height:94px;width:auto}
+.menu{display:flex;gap:26px;margin-left:auto}
+.menu a{font-family:var(--cap);font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.menu a:hover{color:var(--vino);border-color:var(--oro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--cap);font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:14px 26px;border-radius:2px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn-vino{background:var(--vino);color:#fff}
+.btn-vino:hover{background:var(--vino-2)}
+.btn-oro{background:var(--oro);color:#fff}
+.btn-oro:hover{background:#9a773a}
+.btn-linea{background:transparent;color:var(--vino);border-color:var(--vino)}
+.btn-linea:hover{background:var(--vino);color:#fff}
+.hamb{display:none;margin-left:auto;background:none;border:0;font-size:28px;color:var(--vino);cursor:pointer}
+
+/* portada */
+.portada{background:var(--papel)}
+.portada .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}
+h1{font-family:var(--cap);font-weight:600;color:var(--vino);font-size:clamp(38px,4.4vw,58px);line-height:1.12;letter-spacing:.02em;margin:18px 0 10px}
+.sub{font-style:italic;font-size:24px;color:var(--oro);margin:0 0 22px}
+.regla{width:72px;height:1px;background:var(--oro);margin:0 0 24px}
+.portada p.lead{font-size:20px;color:var(--gris);max-width:520px;margin:0 0 32px}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+.foto{position:relative;padding:14px}
+.foto::before{content:"";position:absolute;inset:0;border:1px solid var(--oro-claro)}
+.foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* franja de datos */
+.franja{background:var(--vino);color:#fff}
+.franja .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.franja div.c{padding:22px 28px;border-left:1px solid rgba(217,194,147,.35)}
+.franja div.c:first-child{border-left:0;padding-left:0}
+.franja .cap{color:var(--oro-claro);font-size:12px}
+.franja strong{display:block;font-family:var(--cap);font-weight:400;font-size:22px;margin-top:4px;letter-spacing:.03em}
+
+/* tiempo litúrgico */
+.liturgico{background:var(--lit);color:#fff}
+.liturgico .wrap{display:grid;grid-template-columns:1.45fr 1fr;padding:0}
+.liturgico img{width:100%;height:100%;object-fit:cover}
+.liturgico .txt{padding:40px}
+.liturgico .cap{color:#D9C9EA}
+.liturgico h2{color:#fff;margin:10px 0}
+.liturgico p{color:#E6DBF0;margin:0}
+
+/* secciones */
+section{padding:90px 0}
+.blanco{background:var(--papel)}
+.titulo{text-align:center;max-width:760px;margin:0 auto 52px}
+h2{font-family:var(--cap);font-weight:600;color:var(--vino);font-size:clamp(30px,3.4vw,42px);line-height:1.15;letter-spacing:.03em;margin:12px 0 14px}
+.titulo p{color:var(--gris);margin:0}
+.cruz{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--oro);font-size:16px}
+.cruz::before,.cruz::after{content:"";height:1px;width:64px;background:var(--oro-claro)}
+h3{font-family:var(--cap);font-weight:600;color:var(--vino);font-size:20px;letter-spacing:.05em;margin:0 0 14px}
+
+/* horarios */
+.grid-h{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linea);background:var(--papel)}
+.grid-h > div{padding:30px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.grid-h > div:nth-child(3n){border-right:0}
+.grid-h > div:nth-last-child(-n+3){border-bottom:0}
+.filas{list-style:none;margin:0;padding:0}
+.filas li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dotted var(--linea)}
+.filas li:last-child{border-bottom:0}
+.filas span{color:var(--gris);text-align:right}
+.misas{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.misas .dia{padding:0 16px;border-left:1px solid var(--linea)}
+.misas .dia:first-child{padding-left:0;border-left:0}
+.dia .cap{font-size:11.5px}
+.dia .hrs{font-size:21px;line-height:1.5;margin-top:6px}
+.dia.hoy .cap{color:var(--vino)}
+.dia.hoy .cap::after{content:" · hoy";color:var(--oro)}
+.nota{font-size:16px;color:var(--gris);margin-top:12px;font-style:italic}
+
+/* celebración */
+.fiesta{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
+.programa .pday{display:grid;grid-template-columns:90px 1fr;gap:22px;padding:18px 0;border-bottom:1px solid var(--linea)}
+.programa .pday:first-child{border-top:1px solid var(--linea)}
+.pday .f{text-align:center;font-family:var(--cap);color:var(--oro);font-size:12px;letter-spacing:.12em}
+.pday .f b{display:block;font-size:38px;color:var(--vino);font-weight:600;letter-spacing:0;line-height:1.05}
+.pday h4{font-family:var(--cap);font-weight:600;font-size:17px;letter-spacing:.04em;color:var(--vino);margin:4px 0}
+.pday p{margin:0;color:var(--gris)}
+.pday.activo{background:linear-gradient(90deg,rgba(176,138,69,.12),transparent)}
+.pday .hoy-t{font-family:var(--cap);font-size:11px;letter-spacing:.14em;color:#fff;background:var(--oro);padding:2px 8px;margin-left:8px;vertical-align:middle}
+
+/* calendario */
+.cal-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--vino);padding-bottom:10px;margin-bottom:6px}
+.cal-head h3{font-size:28px;margin:0}
+.meses{display:flex;gap:6px;flex-wrap:wrap}
+.meses button{font-family:var(--cap);font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--linea);padding:7px 12px;cursor:pointer;color:var(--gris)}
+.meses button.on{background:var(--vino);color:#fff;border-color:var(--vino)}
+.cal{max-width:860px;margin:0 auto}
+.ev{display:grid;grid-template-columns:84px 1fr auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--linea)}
+.ev .d{text-align:center;font-family:var(--cap);font-size:34px;color:var(--vino);line-height:1}
+.ev .d small{display:block;font-size:11px;letter-spacing:.14em;color:var(--gris);margin-top:6px}
+.ev h4{margin:0;font-size:21px;font-weight:500}
+.ev p{margin:0;color:var(--gris);font-size:17px}
+.ev .tipo{font-family:var(--cap);font-size:11px;letter-spacing:.12em;color:var(--oro);text-transform:uppercase}
+.ev.patronal h4{color:var(--vino);font-weight:500}
+.ev.patronal .tipo{color:var(--vino)}
+.vacio{padding:30px 0;text-align:center;color:var(--gris);font-style:italic}
+
+/* restauración */
+.resta{background:var(--vino-osc);color:#F3E7DC}
+.resta h2{color:#fff}
+.resta .titulo p{color:#E2CFC6}
+.resta .cruz::before,.resta .cruz::after{background:rgba(217,194,147,.4)}
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.metas{list-style:none;margin:0;padding:0;position:relative}
+.metas::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:1px;background:rgba(217,194,147,.4)}
+.metas li{position:relative;padding:0 0 26px 54px}
+.metas .m{position:absolute;left:0;top:2px;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--vino-osc)}
+.m.ok{background:var(--oro);color:#fff}
+.m.curso{border:1px solid var(--oro);color:var(--oro-claro)}
+.m.prox{border:1px solid rgba(217,194,147,.45)}
+.metas h4{font-family:var(--cap);font-weight:600;font-size:17px;letter-spacing:.05em;color:#fff;margin:0 0 2px}
+.metas p{margin:0;color:#D9C6BC;font-size:17px}
+.metas .est{font-family:var(--cap);font-size:11px;letter-spacing:.14em;color:var(--oro-claro)}
+.r-foto{padding:12px;position:relative}
+.r-foto::before{content:"";position:absolute;inset:0;border:1px solid rgba(217,194,147,.45)}
+.r-foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.r-foto p{font-style:italic;color:#D9C6BC;font-size:16px;margin:12px 4px 0}
+.formas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border:1px solid rgba(217,194,147,.35)}
+.forma{padding:28px;border-right:1px solid rgba(217,194,147,.35)}
+.forma:last-child{border-right:0}
+.forma h4{font-family:var(--cap);font-weight:600;font-size:18px;letter-spacing:.06em;color:#fff;margin:0 0 6px}
+.forma p{margin:0 0 16px;color:#D9C6BC;font-size:17px}
+.dato{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(217,194,147,.45);padding:10px 12px;font-family:var(--cap);letter-spacing:.06em;color:#fff;font-size:15px}
+.copiar{background:none;border:0;color:var(--oro-claro);font-family:var(--cap);font-size:11px;letter-spacing:.12em;cursor:pointer;text-transform:uppercase}
+
+/* intenciones */
+.int-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.pasos{list-style:none;counter-reset:p;padding:0;margin:0}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:42px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.pasos li::before{content:counter(p,upper-roman);font-family:var(--cap);color:var(--oro);font-size:20px}
+form{background:var(--papel);border:1px solid var(--linea);padding:34px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+label{display:block;font-family:var(--cap);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta);margin-bottom:6px}
+input,select,textarea{width:100%;font:18px var(--txt);color:var(--tinta);background:var(--crema);border:1px solid var(--linea);border-radius:0;padding:10px 12px;outline:none}
+input:focus,select:focus{border-color:var(--oro)}
+.ofrenda{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:14px 0;margin-top:22px}
+.ofrenda b{font-family:var(--cap);color:var(--vino);font-size:20px;font-weight:600}
+.confirm{display:none;text-align:center}
+.confirm .sello{font-family:var(--cap);font-size:40px;color:var(--oro)}
+.resumen{text-align:left;border-top:1px solid var(--linea);margin:18px 0;padding-top:10px}
+.resumen div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px dotted var(--linea)}
+.resumen span{color:var(--gris)}
+
+/* grupos */
+.grupos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linea)}
+.grupo{padding:30px 30px 30px 0;border-right:1px solid var(--linea)}
+.grupo+.grupo{padding-left:30px}
+.grupo:last-child{border-right:0}
+.grupo p{color:var(--gris);margin:0 0 14px}
+.grupo blockquote{margin:0;font-style:italic;color:var(--vino-2);font-size:19px}
+.grupo cite{display:block;font-family:var(--cap);font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--oro);margin-top:6px}
+
+/* contacto */
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cont-grid .foto img{aspect-ratio:4/3}
+
+footer{background:var(--vino-osc);color:#E2CFC6;padding:60px 0 28px;font-size:17px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h5{font-family:var(--cap);color:#fff;font-size:15px;letter-spacing:.12em;font-weight:600;margin:0 0 12px;text-transform:uppercase}
+footer a{color:var(--oro-claro);text-decoration:none}
+footer .logo-f{background:var(--crema);display:inline-block;padding:10px 14px;margin-bottom:14px}
+footer .logo-f img{height:62px}
+.creditos{border-top:1px solid rgba(217,194,147,.25);margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:15px;color:#BFA89E}
+.creditos button{background:none;border:0;color:var(--oro-claro);font:inherit;cursor:pointer;text-decoration:underline}
+
+/* ventanas */
+.modal{position:fixed;inset:0;background:rgba(43,33,29,.6);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.modal.on{display:flex}
+.caja{background:var(--papel);max-width:500px;width:100%;padding:34px;position:relative;max-height:92vh;overflow:auto;border-top:4px solid var(--oro)}
+.caja h3{font-size:22px}
+.cerrar{position:absolute;right:14px;top:10px;border:0;background:none;font-size:28px;color:var(--gris);cursor:pointer}
+.opciones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.opciones button,.tabs-m button{font-family:var(--cap);font-size:13px;letter-spacing:.06em;background:var(--crema);border:1px solid var(--linea);padding:11px 4px;cursor:pointer;color:var(--vino)}
+.opciones button.on,.tabs-m button.on{background:var(--vino);color:#fff;border-color:var(--vino)}
+.tabs-m{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+.dato-c{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--linea);padding:10px 12px;font-family:var(--cap);color:var(--vino);background:var(--crema)}
+.dato-c .copiar{color:var(--vino)}
+
+/* panel administrativo */
+.admin .caja{max-width:1040px;padding:0;border-top:0}
+.adm-top{background:var(--vino-osc);color:#fff;padding:18px 26px;display:flex;align-items:center;justify-content:space-between}
+.adm-top h3{color:#fff;margin:0;font-size:18px}
+.adm-top .cerrar{position:static;color:#fff}
+.adm-login{padding:40px;max-width:380px;margin:0 auto;text-align:center}
+.adm-body{display:none;grid-template-columns:260px 1fr;min-height:480px}
+.adm-meses{border-right:1px solid var(--linea);padding:16px 0;background:var(--crema)}
+.adm-mes{display:flex;align-items:center;justify-content:space-between;padding:9px 20px;cursor:pointer;font-size:18px}
+.adm-mes.sel{background:var(--papel);border-left:3px solid var(--vino);padding-left:17px}
+.adm-mes small{display:block;font-size:13px;color:var(--gris)}
+.sw{position:relative;width:42px;height:24px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#cdbfae;border-radius:24px;transition:.2s;cursor:pointer}
+.sw span::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--vino)}
+.sw input:checked+span::before{transform:translateX(18px)}
+.adm-ed{padding:22px 26px}
+.adm-ed .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adm-ed h4{font-family:var(--cap);font-size:22px;color:var(--vino);margin:0}
+.adm-ed table{width:100%;border-collapse:collapse;font-size:16px}
+.adm-ed th{font-family:var(--cap);font-size:11px;letter-spacing:.12em;text-align:left;color:var(--gris);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--linea)}
+.adm-ed td{padding:6px;border-bottom:1px solid var(--linea);vertical-align:middle}
+.adm-ed td input,.adm-ed td select{font-size:16px;padding:7px 8px}
+.adm-ed .dia-i{width:64px}
+.borrar{background:none;border:0;color:var(--vino);font-size:20px;cursor:pointer}
+.adm-pie{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.btn-s{padding:10px 18px;font-size:12px}
+.estado{font-family:var(--cap);font-size:11px;letter-spacing:.12em;color:var(--oro)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:#fff;padding:12px 20px;font-size:17px;opacity:0;transition:.25s;z-index:95;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.flot{position:fixed;right:16px;bottom:16px;z-index:50;display:none}
+
+@media (max-width:980px){
+  .nav{height:88px}
+  .logo img{height:60px}
+  .menu{display:none;position:absolute;top:88px;left:0;right:0;background:var(--papel);flex-direction:column;padding:14px 28px;border-bottom:1px solid var(--linea);gap:4px}
+  .menu.on{display:flex}
+  .hamb{display:block}
+  .nav > .btn{display:none}
+  .portada .wrap,.liturgico .wrap,.fiesta,.r-grid,.int-grid,.cont-grid{grid-template-columns:1fr}
+  .franja .wrap,.grid-h,.grupos,.formas,.f-grid,.misas,.campos{grid-template-columns:1fr}
+  .franja div.c{border-left:0;padding:14px 0;border-top:1px solid rgba(217,194,147,.3)}
+  .franja div.c:first-child{border-top:0}
+  .grid-h > div{border-right:0!important;border-bottom:1px solid var(--linea)!important}
+  .misas .dia{border-left:0;padding:8px 0}
+  .grupo,.grupo+.grupo{padding:24px 0;border-right:0;border-bottom:1px solid var(--linea)}
+  .forma{border-right:0;border-bottom:1px solid rgba(217,194,147,.35)}
+  .fiesta .afiche{max-width:320px}
+  .adm-body{grid-template-columns:1fr}
+  .adm-ed table thead{display:none}
+  .flot{display:inline-flex}
+  section{padding:64px 0}
+}
+
+/* ===== v3 ===== */
+.admin .caja{max-width:1140px;width:100%;height:90vh;padding:0;border-top:0;display:flex;flex-direction:column;overflow:hidden}
+.adm-top{flex:none}
+.adm-top .rol{font-family:var(--txt);font-size:15px;letter-spacing:0;color:var(--oro-claro);margin-left:10px;font-weight:400}
+.salir{background:none;border:1px solid rgba(217,194,147,.5);color:var(--oro-claro);font-family:var(--cap);font-size:11px;letter-spacing:.12em;padding:6px 12px;cursor:pointer}
+.adm-login{overflow:auto}
+.adm-body{display:none;grid-template-columns:240px 1fr;flex:1;min-height:0}
+.adm-nav{background:var(--crema);border-right:1px solid var(--linea);overflow:auto;padding:12px 0}
+.adm-nav .grupo-t{font-family:var(--cap);font-size:10.5px;letter-spacing:.16em;color:var(--oro);padding:14px 20px 6px;text-transform:uppercase}
+.adm-nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:10px 20px 10px 17px;font:17px var(--txt);color:var(--tinta);cursor:pointer}
+.adm-nav button.sel{background:var(--papel);border-left-color:var(--vino);color:var(--vino)}
+.adm-nav button.bloq{color:#A99C92}
+.adm-nav .num{margin-left:8px;background:var(--vino);color:#fff;font-family:var(--cap);font-size:11px;padding:1px 7px;border-radius:9px}
+.adm-nav .lock{font-family:var(--cap);font-size:10px;letter-spacing:.1em;color:#A99C92}
+.adm-main{overflow:auto;padding:24px 28px}
+.adm-main h4{font-family:var(--cap);font-size:22px;color:var(--vino);margin:0 0 4px}
+.adm-main .desc{color:var(--gris);margin:0 0 18px;font-size:17px}
+.adm-main table{width:100%;border-collapse:collapse;font-size:16px}
+.adm-main th{font-family:var(--cap);font-size:11px;letter-spacing:.12em;text-align:left;color:var(--gris);font-weight:600;padding:6px;border-bottom:1px solid var(--linea)}
+.adm-main td{padding:6px;border-bottom:1px solid var(--linea);vertical-align:middle}
+.adm-main td input,.adm-main td select{font-size:16px;padding:7px 8px}
+.adm-main .fila2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.adm-main .fila3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.sub{display:flex;gap:6px;border-bottom:1px solid var(--linea);margin:0 0 18px}
+.sub button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-family:var(--cap);font-size:12px;letter-spacing:.1em;color:var(--gris);cursor:pointer;margin-bottom:-1px}
+.sub button.on{color:var(--vino);border-bottom-color:var(--vino)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filtros button{font-family:var(--cap);font-size:11.5px;letter-spacing:.08em;background:var(--crema);border:1px solid var(--linea);padding:7px 12px;cursor:pointer;color:var(--gris)}
+.filtros button.on{background:var(--vino);border-color:var(--vino);color:#fff}
+.tarj{border:1px solid var(--linea);background:var(--papel);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center}
+.tarj .cuando{font-family:var(--cap);color:var(--vino);font-size:15px;line-height:1.3}
+.tarj .cuando small{display:block;font-size:11px;color:var(--gris);letter-spacing:.08em}
+.tarj .que b{font-weight:500;font-size:18px}
+.tarj .que div{color:var(--gris);font-size:15px}
+.tarj .acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.est-b{font-family:var(--cap);font-size:10.5px;letter-spacing:.12em;padding:2px 8px;border:1px solid}
+.est-nueva{color:#9a6a12;border-color:#d9b46a;background:#fbf1dc}
+.est-confirmada{color:#2f6b3a;border-color:#9cc8a4;background:#eef7ef}
+.est-rechazada{color:#8a2b2b;border-color:#e0a9a9;background:#fbeeee}
+.lista-dia .misa-h{font-family:var(--cap);color:var(--vino);font-size:17px;border-bottom:2px solid var(--vino);padding:12px 0 4px;margin-top:8px}
+.lista-dia ol{margin:8px 0 4px 22px;padding:0}
+.lista-dia li{padding:3px 0}
+.aviso{border-left:3px solid var(--oro);background:#fbf3e3;padding:10px 14px;margin:0 0 16px;font-size:16px}
+.vacio2{color:var(--gris);font-style:italic;padding:18px 0}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rolc{border:1px solid var(--linea);padding:18px;background:var(--papel)}
+.rolc.yo{border-color:var(--vino);box-shadow:inset 0 3px 0 var(--vino)}
+.rolc h5{font-family:var(--cap);font-size:15px;color:var(--vino);margin:0 0 4px;letter-spacing:.06em}
+.rolc .q{font-style:italic;color:var(--gris);font-size:15px;margin:0 0 8px}
+.rolc ul{margin:0;padding-left:18px;font-size:16px}
+.rolc li{padding:2px 0}
+.cal-adm{display:grid;grid-template-columns:200px 1fr;gap:18px}
+.cal-adm .meses-l{border:1px solid var(--linea)}
+.cal-adm .adm-mes{padding:7px 12px;font-size:16px}
+.especial{border:1px solid var(--oro);background:#fbf3e3;padding:16px 20px;margin-bottom:22px}
+.especial b{font-family:var(--cap);color:var(--vino);letter-spacing:.04em}
+#printArea{display:none}
+@media print{
+  body.imprimir > *:not(#printArea){display:none!important}
+  body.imprimir #printArea{display:block;font-family:var(--txt);color:#000}
+  #printArea h1{font-size:26px;margin:0 0 4px}
+}
+@media (max-width:980px){
+  .adm-body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .adm-nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--linea);padding:0}
+  .adm-nav .grupo-t{display:none}
+  .adm-nav button{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;width:auto}
+  .adm-nav button.sel{border-bottom-color:var(--vino)}
+  .tarj{grid-template-columns:1fr}
+  .tarj .acc{justify-content:flex-start}
+  .roles,.cal-adm,.adm-main .fila2,.adm-main .fila3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Propuesta demo v3</b> para revisión del señor párroco · ISCR Tech · Datos de ejemplo · <a href="#" data-admin>Abrir el panel administrativo</a> (oficina 1234 · soporte 2026)</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio"><img src="img/logo.png" alt="Catedral Nuestra Señora del Carmen · Diócesis de Cartago"></a>
+    <nav class="menu" id="menu">
+      <a href="#horarios">Horarios</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#restauracion">Restauración</a>
+      <a href="#intenciones">Intenciones</a>
+      <a href="#grupos">Grupos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-oro" href="#" data-donar>Donar</a>
+    <button class="hamb" id="hamb" aria-label="Menú">☰</button>
+  </div>
+</header>
+
+<div class="portada" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="cap">Catedral · Diócesis de Cartago</div>
+      <h1>Bienvenidos a la casa de Dios</h1>
+      <p class="sub">Bajo el amparo de Nuestra Señora del Carmen</p>
+      <div class="regla"></div>
+      <p class="lead">Un lugar de oración, encuentro y fe para todo Cartago. Conozca nuestros horarios y celebraciones, y ayúdenos a terminar la restauración de nuestro templo.</p>
+      <div class="acciones">
+        <a class="btn btn-vino" href="#restauracion">Apoyar la restauración</a>
+        <a class="btn btn-linea" href="#intenciones">Intención de misa</a>
+      </div>
+    </div>
+    <div class="foto"><img src="img/fachada.jpg" alt="Fachada de la Catedral Nuestra Señora del Carmen"></div>
+  </div>
+</div>
+
+<div class="franja">
+  <div class="wrap">
+    <div class="c"><div class="cap">Próxima misa</div><strong id="proxMisa">—</strong></div>
+    <div class="c"><div class="cap">Templo abierto hoy</div><strong id="abierto">—</strong></div>
+    <div class="c"><div class="cap">Fiesta patronal</div><strong>16 de julio</strong></div>
+  </div>
+</div>
+
+<div class="liturgico" id="litBand">
+  <div class="wrap">
+    <img id="litImg" src="img/adviento.jpg" alt="Imagen del tiempo litúrgico">
+    <div class="txt">
+      <div class="cap">Tiempo litúrgico</div>
+      <h2 id="litTit">Adviento</h2>
+      <p id="advTxt"></p>
+    </div>
+  </div>
+</div>
+
+<section id="horarios">
+  <div class="wrap">
+    <div class="titulo"><div class="cruz">✠</div><h2>Horarios</h2><p>Nuestra Casa es casa de oración. Guardemos el debido respeto y silencio.</p></div>
+    <div id="especial"></div>
+    <div class="grid-h">
+      <div style="grid-column:span 2">
+        <h3>Santas Misas</h3>
+        <div class="misas">
+          <div class="dia" data-dias="1,2,3,4,5"><div class="cap">Lunes a viernes</div><div class="hrs">7:00 a.m.<br>11:00 a.m.<br>6:00 p.m.</div></div>
+          <div class="dia" data-dias="6"><div class="cap">Sábado</div><div class="hrs">11:00 a.m.<br>4:00 p.m.<br>5:30 p.m.</div></div>
+          <div class="dia" data-dias="0"><div class="cap">Domingo</div><div class="hrs">6:00, 8:00 y 10:00 a.m.<br>12:00 m.d.<br>4:00 y 6:00 p.m.</div></div>
+        </div>
+      </div>
+      <div>
+        <h3>Apertura</h3>
+        <ul class="filas"><li>Lunes a sábado<span>6:00 a.m. – 7:00 p.m.</span></li><li>Domingos<span>5:15 a.m. – 7:00 p.m.</span></li></ul>
+      </div>
+      <div>
+        <h3>Santísimo</h3>
+        <ul class="filas"><li>Lun. a vie.<span>Exposición después de la misa de 7:00 a.m.</span></li><li>Jueves Eucarístico<span>Hora Santa 3:00 y 7:00 p.m.</span></li></ul>
+      </div>
+      <div>
+        <h3>Confesiones</h3>
+        <ul class="filas"><li>Mañanas<span>Lun, mar, jue y vie · 9:00 – 11:00 a.m.</span></li><li>Tardes<span>Lun a vie · 3:00 – 5:00 p.m.</span></li><li>Sáb. y dom.<span>Durante las misas</span></li></ul>
+        <div class="nota">Horario a confirmar con la oficina.</div>
+      </div>
+      <div>
+        <h3>Oficina</h3>
+        <ul class="filas"><li>Lunes a sábado<span>8:00 a.m. – 12:00 m.d.</span></li><li>Teléfono<span data-b="tel"></span></li><li>WhatsApp<span data-b="wa"></span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="celebraciones" class="blanco">
+  <div class="wrap">
+    <div class="titulo"><div class="cruz">✠</div><h2 id="destTit"></h2><p id="destDesc"></p></div>
+    <div class="fiesta">
+      <div class="afiche"><img id="destImg" src="img/inmaculada.jpg" alt="Afiche de la celebración"></div>
+      <div class="programa" id="destProg"></div>
+    </div>
+  </div>
+</section>
+
+<section id="calendario">
+  <div class="wrap">
+    <div class="titulo"><div class="cruz">✠</div><h2>Calendario</h2><p>Celebraciones del mes en nuestra Catedral.</p></div>
+    <div class="cal">
+      <div class="cal-head"><h3 id="mesTitulo">—</h3><div class="meses" id="meses"></div></div>
+      <div id="panel"></div>
+      <div class="ev"><div class="d">✠</div><div><h4>Cada semana</h4><p>Jueves Eucarístico con Hora Santa a las 3:00 y 7:00 p.m. · Primer viernes del mes</p></div><div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="restauracion" class="resta">
+  <div class="wrap">
+    <div class="titulo"><div class="cruz">✠</div><h2>Terminemos juntos nuestra Catedral</h2><p>Paso a paso devolvemos al templo la belleza que merece la casa de Dios. Estas son las metas de la restauración y las que ya, gracias a Dios y a su generosidad, se han cumplido.</p></div>
+    <div class="r-grid">
+      <ol class="metas" id="metas"></ol>
+      <div class="r-foto">
+        <img src="img/catedral.jpg" alt="Exterior de la Catedral">
+        <p>Metas de ejemplo: la oficina las actualiza desde el panel. Cada meta cumplida se publica con fotos del antes y después.</p>
+      </div>
+    </div>
+    <div class="formas">
+      <div class="forma"><h4>SINPE Móvil</h4><p>En el detalle escriba «Restauración».</p><div class="dato"><span data-b="sinpe"></span><button class="copiar" data-copiar-b="sinpe">Copiar</button></div></div>
+      <div class="forma"><h4>Transferencia</h4><p>Cuenta IBAN a nombre de la parroquia.</p><div class="dato"><span style="font-size:13px" data-b="iban"></span><button class="copiar" data-copiar-b="iban">Copiar</button></div></div>
+      <div class="forma"><h4>Tarjeta</h4><p>Pago seguro en línea, también desde el exterior.</p><a class="btn btn-oro" href="#" data-donar style="width:100%">Donar</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="intenciones" class="blanco">
+  <div class="wrap">
+    <div class="titulo"><div class="cruz">✠</div><h2>Intenciones de misa</h2><p>Ofrezca una misa por sus difuntos, en acción de gracias o por la salud de un ser querido.</p></div>
+    <div class="int-grid">
+      <div>
+        <h3>Cómo funciona</h3>
+        <ol class="pasos">
+          <li><span>Escriba la intención y elija la misa entre los horarios disponibles.</span></li>
+          <li><span>Entregue su ofrenda por SINPE Móvil o con tarjeta.</span></li>
+          <li><span>La oficina parroquial la revisa y le confirma.</span></li>
+          <li><span>La intención se ofrece en la misa que eligió.</span></li>
+        </ol>
+        <p class="nota" id="antTxt"></p>
+      </div>
+      <form id="formInt" novalidate>
+        <div id="formCampos">
+          <div class="campos">
+            <div class="full"><label for="tipo">Intención</label><select id="tipo"><option>Por el eterno descanso</option><option>Acción de gracias</option><option>Por la salud</option><option>Cumpleaños</option><option>Aniversario</option><option>Otra intención</option></select></div>
+            <div class="full"><label for="porQuien">Se ofrece por</label><input id="porQuien" placeholder="Nombre o nombres"></div>
+            <div><label for="fecha">Fecha</label><input type="date" id="fecha"></div>
+            <div><label for="hora">Misa</label><select id="hora"></select></div>
+            <div><label for="solicita">Solicitante</label><input id="solicita"></div>
+            <div><label for="contacto">WhatsApp o correo</label><input id="contacto"></div>
+            <div class="full"><label for="metodo">Ofrenda</label><select id="metodo"><option>SINPE Móvil</option><option>Tarjeta en línea</option></select></div>
+          </div>
+          <div class="ofrenda"><span>Ofrenda sugerida</span><b id="ofMonto"></b></div>
+          <p class="nota" style="margin:10px 0 0">Si da su ofrenda por SINPE Móvil, al enviar recibirá un código para mandar el comprobante por WhatsApp a la oficina.</p>
+          <button class="btn btn-vino" type="submit" style="width:100%;margin-top:20px">Enviar intención</button>
+        </div>
+        <div class="confirm" id="confirm">
+          <div class="sello">✠</div>
+          <h3>Intención recibida</h3>
+          <p style="color:var(--gris);margin:0">La oficina parroquial la revisará y le confirmará.</p>
+          <div class="resumen" id="resumen"></div>
+          <div id="waBox"></div>
+          <button class="btn btn-linea" type="button" id="otra">Otra intención</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="grupos">
+  <div class="wrap">
+    <div class="titulo"><div class="cruz">✠</div><h2>Grupos y pastorales</h2><p>Hay un lugar para usted en nuestra comunidad.</p></div>
+    <div class="grupos">
+      <div class="grupo"><div class="cap">Familia</div><h3 style="margin-top:6px">Matrimonios en Victoria</h3><p>Acompañamiento a matrimonios para crecer en la fe y en el amor.</p><blockquote>«Y aquel que comenzó la buena obra en ustedes la irá perfeccionando hasta el día de Cristo Jesús»<cite>Filipenses 1,6</cite></blockquote></div>
+      <div class="grupo"><div class="cap">Filial</div><h3 style="margin-top:6px">Filial de la Inmaculada Concepción</h3><p>Devoción a nuestra Madre Inmaculada. Organiza el triduo y la fiesta de cada 8 de diciembre en su capilla, al costado sur del Fello Meza.</p></div>
+      <div class="grupo"><div class="cap">Comunidad</div><h3 style="margin-top:6px">Más pastorales</h3><p>Catequesis, liturgia, coros, monaguillos y pastoral social: cada grupo tendrá su ficha con día de reunión y contacto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="blanco">
+  <div class="wrap cont-grid">
+    <div>
+      <div class="cap">Visítenos</div>
+      <h2 style="margin-top:8px">Oficina parroquial</h2>
+      <ul class="filas">
+        <li>Horario<span>Lunes a sábado, 8:00 a.m. – 12:00 m.d.</span></li>
+        <li>Teléfonos<span data-b="tel"></span></li>
+        <li>WhatsApp<span data-b="wa"></span></li>
+        <li>Correo<span data-b="correo"></span></li>
+        <li>Dirección<span>Cartago, Costa Rica</span></li>
+      </ul>
+      <div class="acciones" style="margin-top:24px">
+        <a class="btn btn-vino" href="https://www.google.com/maps/search/?api=1&query=Catedral+Nuestra+Se%C3%B1ora+del+Carmen+Cartago" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-linea" href="https://www.facebook.com/cnscarmencartago" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="foto"><img src="img/catedral.jpg" alt="Catedral Nuestra Señora del Carmen"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="logo-f"><img src="img/logo.png" alt="Logo de la Catedral"></div><p style="margin:0;font-style:italic;color:var(--oro-claro)">«Ven, Señor Jesús»</p></div>
+      <div><h5>Enlaces</h5><a href="#horarios">Horarios</a><br><a href="#calendario">Calendario</a><br><a href="#restauracion">Restauración</a><br><a href="#intenciones">Intenciones de misa</a></div>
+      <div><h5>Síganos</h5><a href="https://www.facebook.com/cnscarmencartago" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="creditos"><span>© 2026 Catedral Nuestra Señora del Carmen · Diócesis de Cartago</span><span><button data-admin>Panel administrativo</button> · Propuesta demo · ISCR Tech</span></div>
+  </div>
+</footer>
+
+<a class="btn btn-oro flot" href="#" data-donar>Donar</a>
+
+<!-- donar -->
+<div class="modal" id="modal">
+  <div class="caja">
+    <button class="cerrar" data-cerrar>×</button>
+    <h3>Donar a la restauración</h3>
+    <p style="color:var(--gris);margin:0">Gracias por ayudar a embellecer la casa de Dios.</p>
+    <div class="opciones" id="montos"><button data-m="5000">₡5 000</button><button data-m="10000" class="on">₡10 000</button><button data-m="25000">₡25 000</button><button data-m="0">Otro</button></div>
+    <div id="otroWrap" style="display:none;margin-bottom:12px"><input id="otroMonto" type="number" min="500" placeholder="Monto en colones"></div>
+    <div class="tabs-m"><button class="on" data-t="sinpe">SINPE Móvil</button><button data-t="tarjeta">Tarjeta</button></div>
+    <div id="pSinpe"><p style="margin:0 0 8px">Envíe <b id="mS">₡10 000</b> al número oficial:</p><div class="dato-c"><span data-b="sinpe"></span><button class="copiar" data-copiar-b="sinpe">Copiar</button></div></div>
+    <div id="pTarjeta" style="display:none"><p style="margin:0">Aquí se abrirá la pasarela de pago segura para donar <b id="mT">₡10 000</b>. El sitio no guarda datos de tarjetas.</p></div>
+    <div class="campos" style="margin-top:16px"><div><label>Nombre</label><input placeholder="Opcional"></div><div><label>Correo</label><input placeholder="Para agradecerle"></div></div>
+    <button class="btn btn-vino" style="width:100%;margin-top:20px" id="btnDonar">Confirmar donación</button>
+  </div>
+</div>
+
+<!-- panel administrativo -->
+<div class="modal admin" id="admin">
+  <div class="caja">
+    <div class="adm-top">
+      <h3>Panel administrativo <span id="admRol" class="rol"></span></h3>
+      <div style="display:flex;gap:14px;align-items:center"><button class="salir" id="salir" style="display:none">Salir</button><button class="cerrar" data-cerrar>×</button></div>
+    </div>
+    <div class="adm-login" id="admLogin">
+      <p style="margin-top:0">Ingrese con su usuario.</p>
+      <label for="usuario">Usuario</label>
+      <select id="usuario"><option value="oficina">Oficina parroquial</option><option value="soporte">Soporte técnico · ISCR Tech</option></select>
+      <label for="pin" style="margin-top:14px">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" placeholder="Demo: oficina 1234 · soporte 2026">
+      <button class="btn btn-vino" style="width:100%;margin-top:16px" id="entrar">Entrar</button>
+      <p class="nota">En el sitio real cada persona tendrá su propio correo y contraseña.</p>
+    </div>
+    <div class="adm-body" id="admBody">
+      <nav class="adm-nav" id="admNav"></nav>
+      <div class="adm-main" id="admMain"></div>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const deIso=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const sumaDias=(s,n)=>{const d=deIso(s);d.setDate(d.getDate()+n);return iso(d)};
+$('#hamb').onclick=()=>$('#menu').classList.toggle('on');
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('on'));
+
+const ahora=new Date(), HOY=iso(ahora), MES_ACT=ahora.getMonth();
+const MISAS={0:['6:00','8:00','10:00','12:00','16:00','18:00'],1:['7:00','11:00','18:00'],2:['7:00','11:00','18:00'],3:['7:00','11:00','18:00'],4:['7:00','11:00','18:00'],5:['7:00','11:00','18:00'],6:['11:00','16:00','17:30']};
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const DS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const fmt=h=>{let[H,M]=h.split(':').map(Number);if(H===12&&M===0)return'12:00 m.d.';return`${H>12?H-12:H}:${String(M).padStart(2,'0')} ${H<12?'a.m.':'p.m.'}`};
+const fechaLarga=s=>{const d=deIso(s);return`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`};
+const DEF_ADV=$('#litImg').src, DEF_AFICHE=$('#destImg').src;
+
+const BASE_CAL={
+ 0:[[1,'Santa María, Madre de Dios','Jornada Mundial de la Paz','fija'],[3,'Epifanía del Señor','Fecha a confirmar','movil']],
+ 1:[[2,'Presentación del Señor','Fiesta de la Candelaria','fija'],[10,'Miércoles de Ceniza','Inicio de la Cuaresma','movil'],[11,'Nuestra Señora de Lourdes','Jornada Mundial del Enfermo','fija']],
+ 2:[[19,'San José','','fija'],[21,'Domingo de Ramos','Inicio de la Semana Santa','movil'],[25,'Jueves Santo','Misa de la Cena del Señor','movil'],[26,'Viernes Santo','Pasión del Señor','movil'],[28,'Domingo de Resurrección','','movil']],
+ 3:[[4,'Domingo de la Divina Misericordia','','movil']],
+ 4:[[1,'Mes de María','Rosario durante todo el mes','fija'],[16,'Pentecostés','','movil'],[30,'Corpus Christi','Procesión con el Santísimo','movil']],
+ 5:[[4,'Sagrado Corazón de Jesús','','movil']],
+ 6:[[16,'Nuestra Señora del Carmen','Fiesta patronal de la Catedral','patronal']],
+ 7:[[2,'Nuestra Señora de los Ángeles','Patrona de Costa Rica · Romería a Cartago','fija'],[15,'Asunción de la Virgen María','Día de la Madre','fija']],
+ 8:[[1,'Mes de la Biblia','','fija']],
+ 9:[[1,'Mes del Santo Rosario','Y de las misiones','fija']],
+ 10:[[1,'Todos los Santos','','fija'],[2,'Fieles Difuntos','Misas por nuestros difuntos','fija'],[21,'Jesucristo, Rey del Universo','','movil'],[28,'Inicio del Adviento','','movil']],
+ 11:[[8,'Inmaculada Concepción','Triduo y fiesta con la Filial de la Inmaculada','fija'],[12,'Nuestra Señora de Guadalupe','','fija'],[24,'Nochebuena','Misa de Gallo','fija'],[25,'Natividad del Señor','','fija']]
+};
+const TIEMPOS={adviento:{n:'Adviento',c:'#4B2A66',t:'Preparamos el corazón para la venida del Señor.'},navidad:{n:'Navidad',c:'#6E5523',t:'El Verbo se hizo carne y habitó entre nosotros.'},ordinario:{n:'Tiempo Ordinario',c:'#2F5A3A',t:'Caminamos con Cristo en la vida de cada día.'},cuaresma:{n:'Cuaresma',c:'#3E2550',t:'Tiempo de conversión, oración y caridad.'},pascua:{n:'Pascua',c:'#7A5A1E',t:'¡Cristo ha resucitado! ¡Aleluya!'},pentecostes:{n:'Pentecostés',c:'#7A1F1F',t:'Ven, Espíritu Santo.'}};
+
+function DEFAULT(){return{
+  cal:{activos:[MES_ACT],eventos:clone(BASE_CAL)},
+  intenciones:[
+    {id:1,creada:HOY,tipo:'Por el eterno descanso',por:'Juan Pérez Mora',fecha:HOY,hora:'6:00 p.m.',solicita:'Ana Pérez',contacto:'8888-0000',metodo:'SINPE Móvil',codigo:'INT-0001',comprobante:true,estado:'nueva'},
+    {id:2,creada:HOY,tipo:'Acción de gracias',por:'Familia Solano Brenes',fecha:HOY,hora:'6:00 p.m.',solicita:'Carlos Solano',contacto:'8777-1111',metodo:'SINPE Móvil',codigo:'INT-0002',comprobante:true,estado:'confirmada'},
+    {id:3,creada:HOY,tipo:'Por la salud',por:'Rosa Méndez Quirós',fecha:sumaDias(HOY,1),hora:'7:00 a.m.',solicita:'Luis Méndez',contacto:'luis@ejemplo.com',metodo:'Tarjeta en línea',codigo:'INT-0003',comprobante:false,estado:'nueva'}],
+  seq:3,
+  intCfg:{monto:'',anticipacion:2,bloqueos:[{fecha:'2027-03-26',hora:'todas',motivo:'Viernes Santo: no se celebra misa'}]},
+  destacada:{titulo:'Triduo y Fiesta de la Inmaculada Concepción',desc:'La Filial de la Inmaculada Concepción le invita del 5 al 8 de diciembre.',lugar:'Capilla al costado sur del Fello Meza',inicio:'2026-12-05',fin:'2026-12-08',afiche:null,programa:[
+    {fecha:'2026-12-05',titulo:'Triduo · Primer día',detalle:'3:00 p.m. Santo Rosario · 4:00 p.m. Santa Misa · Ventas'},
+    {fecha:'2026-12-06',titulo:'Triduo · Segundo día',detalle:'10:00 a.m. Santo Rosario · 11:00 a.m. Santa Misa · Ventas'},
+    {fecha:'2026-12-07',titulo:'Triduo · Tercer día',detalle:'5:00 p.m. Santo Rosario · 6:00 p.m. Santa Misa · 7:00 p.m. Serenata'},
+    {fecha:'2026-12-08',titulo:'Solemnidad de la Inmaculada Concepción',detalle:'6:00 a.m. Rosario de la Aurora · 5:00 p.m. Procesión con el Santo Rosario · 6:00 p.m. Misa solemne'}]},
+  especiales:[{nombre:'Nochebuena (ejemplo)',desde:'2026-12-24',hasta:'2026-12-24',misas:'18:00, 22:00',nota:'Horario de ejemplo; la oficina lo confirma.'}],
+  metas:[{t:'Techo y canoas',d:'Se eliminaron las filtraciones que dañaban el interior.',e:'cumplida'},{t:'Pintura exterior',d:'Fachada y torre con su blanco original.',e:'cumplida'},{t:'Sistema eléctrico e iluminación',d:'Instalación segura y nueva iluminación del altar.',e:'curso'},{t:'Vitrales y ventanales',d:'Restauración de los vitrales de la nave.',e:'proxima'},{t:'Pintura interior y altar',d:'El último paso para terminar nuestra Catedral.',e:'proxima'}],
+  datos:{tel:'2551-XXXX · 2552-XXXX',wa:'8XXX-XXXX',correo:'oficina@ejemplo.org',sinpe:'8XXX-XXXX',iban:'CR00 0000 0000 0000 0000 00',fb:'https://www.facebook.com/cnscarmencartago'},
+  liturgico:{tiempo:'adviento',titulo:'',texto:'',img:null}
+}}
+const CLAVE='catedral_demo_v3_1';
+let S=(()=>{try{const d=JSON.parse(localStorage.getItem(CLAVE));if(d&&d.intenciones)return Object.assign(DEFAULT(),d)}catch(_){ }return DEFAULT()})();
+function guardar(msg){try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(_){toast('No se pudo guardar (imagen muy pesada o almacenamiento lleno)');return false}renderTodo();if(msg)toast(msg);return true}
+
+/* ---------- horarios ---------- */
+const parseMisas=t=>String(t||'').split(',').map(x=>x.trim()).filter(x=>/^\d{1,2}:\d{2}$/.test(x));
+const especialDe=f=>S.especiales.find(e=>e.desde&&e.hasta&&f>=e.desde&&f<=e.hasta&&parseMisas(e.misas).length);
+const misasDe=f=>{const e=especialDe(f);return e?parseMisas(e.misas).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})):MISAS[deIso(f).getDay()]};
+const bloqueo=(f,h)=>S.intCfg.bloqueos.find(b=>b.fecha===f&&(b.hora==='todas'||b.hora===h));
+
+function renderHoy(){
+  const min=ahora.getHours()*60+ahora.getMinutes();let txt='';
+  for(let k=0;k<8&&!txt;k++){const f=sumaDias(HOY,k);for(const h of misasDe(f)){const[H,M]=h.split(':').map(Number);if(k>0||H*60+M>min){txt=(k===0?'Hoy, ':k===1?'Mañana, ':DIAS[deIso(f).getDay()]+', ')+fmt(h);break}}}
+  $('#proxMisa').textContent=txt.charAt(0).toUpperCase()+txt.slice(1);
+  $('#abierto').textContent=(ahora.getDay()===0?'5:15 a.m.':'6:00 a.m.')+' – 7:00 p.m.';
+  $$('.dia').forEach(e=>e.classList.toggle('hoy',e.dataset.dias.split(',').includes(String(ahora.getDay()))));
+  const prox=S.especiales.filter(e=>e.hasta>=HOY&&e.desde<=sumaDias(HOY,30));
+  $('#especial').innerHTML=prox.map(e=>`<div class="especial"><b>Horario especial: ${esc(e.nombre)}</b> · ${e.desde===e.hasta?fechaLarga(e.desde):fechaLarga(e.desde)+' al '+fechaLarga(e.hasta)}${parseMisas(e.misas).length?`<br>Misas: ${parseMisas(e.misas).map(fmt).join(' · ')}`:''}${e.nota?`<br><i>${esc(e.nota)}</i>`:''}</div>`).join('');
+}
+
+/* ---------- datos, tiempo litúrgico, destacada, metas ---------- */
+function renderDatos(){
+  $$('[data-b]').forEach(e=>e.textContent=S.datos[e.dataset.b]||'');
+  $$('a[href*="facebook.com"]').forEach(a=>a.href=S.datos.fb);
+}
+function renderLit(){
+  const L=S.liturgico,T=TIEMPOS[L.tiempo]||TIEMPOS.adviento;
+  $('#litBand').style.background=T.c;
+  $('#litTit').textContent=L.titulo||T.n;
+  let tx=L.texto||T.t;
+  if(!L.texto&&L.tiempo==='adviento'){const ini=new Date('2026-11-29T00:00:00');if(ahora>=ini&&ahora<new Date('2026-12-25T00:00:00')){const s=Math.min(4,Math.floor((ahora-ini)/(7*864e5))+1);tx=['Primera','Segunda','Tercera','Cuarta'][s-1]+' semana de Adviento: '+T.t.charAt(0).toLowerCase()+T.t.slice(1)}}
+  $('#advTxt').textContent=tx;
+  const img=L.img||(L.tiempo==='adviento'?DEF_ADV:null);
+  $('#litImg').style.display=img?'block':'none';if(img)$('#litImg').src=img;
+  $('#litBand .wrap').style.gridTemplateColumns=img?'':'1fr';
+}
+function renderDest(){
+  const D=S.destacada,activa=D.titulo&&D.fin>=HOY;
+  $('#celebraciones').style.display=activa?'':'none';if(!activa)return;
+  $('#destTit').textContent=D.titulo;
+  $('#destDesc').textContent=[D.desc,D.lugar].filter(Boolean).join(' · ');
+  $('#destImg').src=D.afiche||DEF_AFICHE;
+  $('#destProg').innerHTML=D.programa.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(p=>{const d=deIso(p.fecha);return`<div class="pday ${p.fecha===HOY?'activo':''}"><div class="f">${DS[d.getDay()]}<b>${d.getDate()}</b>${MESES[d.getMonth()].slice(0,3)}</div><div><h4>${esc(p.titulo)}${p.fecha===HOY?'<span class="hoy-t">Hoy</span>':''}</h4><p>${esc(p.detalle)}</p></div></div>`}).join('');
+}
+const EST_M={cumplida:['ok','✓','Meta cumplida'],curso:['curso','✠','En proceso'],proxima:['prox','','Próxima meta']};
+function renderMetas(){$('#metas').innerHTML=S.metas.map(m=>{const[c,i,l]=EST_M[m.e]||EST_M.proxima;return`<li><span class="m ${c}">${i}</span><div class="est">${l}</div><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p></li>`}).join('')}
+
+/* ---------- calendario público ---------- */
+const anioDe=m=>m>=MES_ACT?ahora.getFullYear():ahora.getFullYear()+1;
+const TIPO={fija:'Fiesta',movil:'Fecha móvil',patronal:'Fiesta patronal'};
+let mesVisto=MES_ACT;
+const visibles=()=>{const s=new Set(S.cal.activos);s.add(MES_ACT);return[...s].sort((a,b)=>((a-MES_ACT+12)%12)-((b-MES_ACT+12)%12))};
+function renderCal(){
+  const vis=visibles();if(!vis.includes(mesVisto))mesVisto=MES_ACT;
+  $('#mesTitulo').textContent=MESES[mesVisto]+' '+anioDe(mesVisto);
+  $('#meses').innerHTML=vis.length>1?vis.map(m=>`<button data-m="${m}" class="${m===mesVisto?'on':''}">${MESES[m].slice(0,3)}</button>`).join(''):'';
+  $$('#meses button').forEach(b=>b.onclick=()=>{mesVisto=+b.dataset.m;renderCal()});
+  const evs=(S.cal.eventos[mesVisto]||[]).slice().sort((a,b)=>a[0]-b[0]);
+  $('#panel').innerHTML=evs.length?evs.map(([d,t,s,k])=>`<div class="ev ${k==='patronal'?'patronal':''}"><div class="d">${d}<small>${DS[new Date(anioDe(mesVisto),mesVisto,d).getDay()]}</small></div><div><h4>${esc(t)}</h4>${s?`<p>${esc(s)}</p>`:''}</div><div class="tipo">${TIPO[k]||''}</div></div>`).join(''):'<div class="vacio">No hay celebraciones registradas este mes.</div>';
+}
+
+/* ---------- formulario de intenciones ---------- */
+const fI=$('#fecha');
+function renderForm(){
+  const min=sumaDias(HOY,+S.intCfg.anticipacion||0);fI.min=min;if(!fI.value||fI.value<min)fI.value=min;
+  $('#ofMonto').textContent=S.intCfg.monto?'₡'+S.intCfg.monto:'A definir';
+  $('#antTxt').textContent=`Se reciben con al menos ${S.intCfg.anticipacion} día${S.intCfg.anticipacion==1?'':'s'} de anticipación.`;
+  horas();
+}
+function horas(){
+  const f=fI.value;const b=bloqueo(f,'todas');
+  if(b){$('#hora').innerHTML=`<option value="">Sin misas: ${esc(b.motivo)}</option>`;return}
+  const ops=misasDe(f).map(fmt).filter(h=>!bloqueo(f,h));
+  $('#hora').innerHTML=ops.length?ops.map(h=>`<option>${h}</option>`).join(''):'<option value="">Sin misas disponibles</option>';
+}
+fI.onchange=horas;
+$('#formInt').onsubmit=e=>{
+  e.preventDefault();const q=$('#porQuien').value.trim();
+  if(!q){$('#porQuien').focus();toast('Escriba por quién se ofrece la misa');return}
+  if(!$('#hora').value){toast('Elija una fecha con misas disponibles');return}
+  S.seq=(S.seq||S.intenciones.length)+1;
+  const it={id:Date.now(),creada:HOY,tipo:$('#tipo').value,por:q,fecha:fI.value,hora:$('#hora').value,solicita:$('#solicita').value.trim(),contacto:$('#contacto').value.trim(),metodo:$('#metodo').value,codigo:'INT-'+String(S.seq).padStart(4,'0'),comprobante:false,estado:'nueva'};
+  S.intenciones.push(it);guardar();
+  $('#resumen').innerHTML=`<div><span>Código</span><b>${it.codigo}</b></div><div><span>Intención</span><b>${esc(it.tipo)}</b></div><div><span>Por</span><b>${esc(it.por)}</b></div><div><span>Misa</span><b>${fechaLarga(it.fecha)}, ${it.hora}</b></div><div><span>Ofrenda</span><b>${it.metodo}</b></div>`;
+  $('#waBox').innerHTML=it.metodo==='SINPE Móvil'?`<div class="aviso" style="text-align:left">Último paso: envíe la foto del comprobante de SINPE por WhatsApp a la oficina con su código <b>${it.codigo}</b>.</div><button class="btn btn-vino" type="button" id="btnWa" style="width:100%;margin-bottom:12px">Enviar comprobante por WhatsApp</button>`:'<p class="nota">El pago con tarjeta se confirma automáticamente.</p>';
+  if($('#btnWa'))$('#btnWa').onclick=()=>abrirWaParroquia(`Hola, envío el comprobante de SINPE de la intención ${it.codigo}: ${it.tipo} por ${it.por}, misa del ${fechaLarga(it.fecha)} a las ${it.hora}.`);
+  $('#formCampos').style.display='none';$('#confirm').style.display='block';
+  toast('Demo: la intención ya llegó a la bandeja del panel');
+};
+$('#otra').onclick=()=>{$('#formInt').reset();fI.value='';renderForm();$('#formCampos').style.display='block';$('#confirm').style.display='none'};
+
+function abrirWaParroquia(txt){
+  const dig=(S.datos.wa||'').replace(/\D/g,'');
+  const url=(dig.length>=8?'https://wa.me/506'+dig.slice(-8):'https://wa.me/')+'?text='+encodeURIComponent(txt);
+  try{window.open(url,'_blank')}catch(_){ }
+  toast(dig.length>=8?'Abriendo WhatsApp de la parroquia: adjunte la foto del comprobante':'Demo: el número de WhatsApp es de ejemplo; en el sitio real abre el chat de la parroquia');
+}
+function renderTodo(){renderDatos();renderLit();renderDest();renderMetas();renderCal();renderHoy();renderForm();if(USER)navBadges()}
+
+/* ---------- copiar y donar ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copiar-b]');if(!b)return;e.preventDefault();const v=S.datos[b.dataset.copiarB];try{navigator.clipboard.writeText(v)}catch(_){ }toast('Copiado: '+v)});
+function abrir(id){$(id).classList.add('on')}
+$$('[data-cerrar]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+let monto=10000;const col=n=>'₡'+n.toLocaleString('es-CR').replace(/[,. ]/g,' ');
+$$('[data-donar]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();abrir('#modal')}));
+const pm=()=>{const t=monto?col(monto):'el monto que desee';$('#mS').textContent=t;$('#mT').textContent=t};
+$$('#montos button').forEach(b=>b.onclick=()=>{$$('#montos button').forEach(x=>x.classList.remove('on'));b.classList.add('on');monto=+b.dataset.m;$('#otroWrap').style.display=monto?'none':'block';pm()});
+$('#otroMonto').oninput=e=>{monto=+e.target.value||0;pm()};
+$$('.tabs-m button').forEach(b=>b.onclick=()=>{$$('.tabs-m button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#pSinpe').style.display=b.dataset.t==='sinpe'?'block':'none';$('#pTarjeta').style.display=b.dataset.t==='tarjeta'?'block':'none'});
+$('#btnDonar').onclick=()=>{$('#modal').classList.remove('on');toast('¡Gracias! Demo: aquí se registraría la donación.')};
+
+/* =================== PANEL =================== */
+const USERS={oficina:{n:'Oficina parroquial',pin:'1234'},soporte:{n:'Soporte técnico · ISCR Tech',pin:'2026'}};
+const MODS=[
+  {g:'Día a día · Oficina'},
+  {id:'int',t:'Intenciones',r:['oficina','soporte']},
+  {id:'dest',t:'Celebración destacada',r:['oficina','soporte']},
+  {id:'cal',t:'Calendario',r:['oficina','soporte']},
+  {id:'hor',t:'Horarios especiales',r:['oficina','soporte']},
+  {id:'metas',t:'Metas de restauración',r:['oficina','soporte']},
+  {g:'Configuración · Soporte'},
+  {id:'datos',t:'Datos y pagos',r:['soporte']},
+  {id:'lit',t:'Tiempo litúrgico',r:['soporte']},
+  {id:'resp',t:'Respaldo',r:['soporte']},
+  {g:'Ayuda'},
+  {id:'roles',t:'Quién hace qué',r:['oficina','soporte']}
+];
+let USER=null, MOD='int';
+$$('[data-admin]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();abrir('#admin');if(!USER)setTimeout(()=>$('#pin').focus(),50)}));
+$('#entrar').onclick=()=>{const u=$('#usuario').value;if($('#pin').value!==USERS[u].pin){toast('PIN incorrecto (demo: oficina 1234 · soporte 2026)');return}
+  USER=u;$('#pin').value='';$('#admLogin').style.display='none';$('#admBody').style.display='grid';$('#salir').style.display='';$('#admRol').textContent='· '+USERS[u].n;MOD='int';pintarNav();abrirMod('int')};
+$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click()};
+$('#salir').onclick=()=>{USER=null;$('#admLogin').style.display='';$('#admBody').style.display='none';$('#salir').style.display='none';$('#admRol').textContent=''};
+function pintarNav(){
+  $('#admNav').innerHTML=MODS.map(m=>m.g?`<div class="grupo-t">${m.g}</div>`:`<button data-mod="${m.id}" class="${m.id===MOD?'sel':''} ${m.r.includes(USER)?'':'bloq'}">${m.t}<span id="nb-${m.id}">${m.r.includes(USER)?'':'<span class="lock">Soporte</span>'}</span></button>`).join('');
+  $$('#admNav button').forEach(b=>b.onclick=()=>abrirMod(b.dataset.mod));navBadges();
+}
+function navBadges(){const n=S.intenciones.filter(i=>i.estado==='nueva').length;const e=$('#nb-int');if(e)e.innerHTML=n?`<span class="num">${n}</span>`:''}
+function abrirMod(id){
+  MOD=id;$$('#admNav button').forEach(b=>b.classList.toggle('sel',b.dataset.mod===id));
+  const m=MODS.find(x=>x.id===id);const M=$('#admMain');M.scrollTop=0;
+  if(!m.r.includes(USER)){M.innerHTML=`<h4>${m.t}</h4><div class="aviso">Este módulo lo maneja <b>Soporte técnico · ISCR Tech</b>. Si necesita un cambio aquí, escríbanos por WhatsApp y lo hacemos por usted.</div><p class="desc">Así se protege la información sensible, como las cuentas de pago, y se evita que un cambio por error afecte todo el sitio.</p>`;return}
+  ({int:modInt,dest:modDest,cal:modCal,hor:modHor,metas:modMetas,datos:modDatos,lit:modLit,resp:modResp,roles:modRoles})[id](M);
+}
+const fila=(cells)=>`<tr>${cells.map(c=>`<td>${c}</td>`).join('')}<td><button class="borrar" title="Eliminar">×</button></td></tr>`;
+const ligarBorrar=root=>root.querySelectorAll('.borrar').forEach(b=>b.onclick=()=>b.closest('tr').remove());
+const leerTabla=sel=>$$(sel+' tbody tr').map(tr=>[...tr.querySelectorAll('input,select')].map(i=>i.value.trim()));
+
+/* --- Intenciones --- */
+let subInt='bandeja',filtro='nueva',fechaLista=HOY,busca='';
+function modInt(M){
+  const c=k=>S.intenciones.filter(i=>i.estado===k).length;
+  M.innerHTML=`<h4>Intenciones de misa</h4><p class="desc">Las solicitudes del sitio llegan aquí. La oficina revisa la ofrenda, confirma a la persona y prepara la lista de cada misa.</p>
+  <div class="sub"><button data-s="bandeja">Bandeja (${c('nueva')} nuevas)</button><button data-s="lista">Lista del día</button><button data-s="config">Configuración</button></div><div id="intC"></div>`;
+  $$('.sub button').forEach(b=>{b.classList.toggle('on',b.dataset.s===subInt);b.onclick=()=>{subInt=b.dataset.s;modInt(M)}});
+  ({bandeja:intBandeja,lista:intLista,config:intConfig})[subInt]($('#intC'));
+}
+function intBandeja(C){
+  const c=k=>S.intenciones.filter(i=>k==='todas'||i.estado===k).length;
+  const L=S.intenciones.filter(i=>(filtro==='todas'||i.estado===filtro)&&(!busca||(i.codigo+' '+i.por+' '+i.solicita).toLowerCase().includes(busca.toLowerCase()))).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+  C.innerHTML=`<input id="busca" placeholder="Buscar por código (INT-0457) o nombre" value="${esc(busca)}" style="margin-bottom:12px"><div class="filtros">${[['nueva','Nuevas'],['confirmada','Confirmadas'],['rechazada','Rechazadas'],['todas','Todas']].map(([k,l])=>`<button data-f="${k}" class="${k===filtro?'on':''}">${l} (${c(k)})</button>`).join('')}</div>`+
+  (L.length?L.map(i=>`<div class="tarj"><div class="cuando">${deIso(i.fecha).getDate()} ${MESES[deIso(i.fecha).getMonth()].slice(0,3)}<small>${DS[deIso(i.fecha).getDay()]} · ${i.hora}</small></div>
+   <div class="que"><span class="est-b est-${i.estado}">${i.estado}</span> <span class="est-b" style="color:var(--gris);border-color:var(--linea)">${i.codigo||''}</span> <b>${esc(i.tipo)}: ${esc(i.por)}</b><div>Solicita ${esc(i.solicita||'—')} · ${esc(i.contacto||'sin contacto')} · ${esc(i.metodo)}${i.metodo==='SINPE Móvil'?(i.comprobante?' · <span style="color:#2f6b3a">✓ comprobante recibido por WhatsApp</span>':` · <i style="color:#9a6a12">comprobante pendiente</i> · <a href="#" data-cp="${i.id}">marcar recibido</a>`):' · pagado en línea'}</div></div>
+   <div class="acc">${i.estado!=='confirmada'?`<button class="btn btn-vino btn-s" data-ok="${i.id}">Confirmar</button>`:`<button class="btn btn-linea btn-s" data-wa="${i.id}">WhatsApp</button>`}${i.estado!=='rechazada'?`<button class="btn btn-linea btn-s" data-no="${i.id}">Rechazar</button>`:''}</div></div>`).join(''):'<div class="vacio2">No hay intenciones en esta bandeja.</div>');
+  $$('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;intBandeja(C)});
+  const bi=$('#busca');bi.oninput=()=>{busca=bi.value;const p=bi.selectionStart;intBandeja(C);const n=$('#busca');n.focus();n.setSelectionRange(p,p)};
+  const get=id=>S.intenciones.find(i=>i.id==id);
+  $$('[data-ok]').forEach(b=>b.onclick=()=>{const i=get(b.dataset.ok);if(i.metodo==='SINPE Móvil'&&!i.comprobante){toast('Primero marque el comprobante como recibido (llega por WhatsApp con el código '+i.codigo+')');return}i.estado='confirmada';guardar('Intención confirmada');enviarWa(i);modInt($('#admMain'))});
+  $$('[data-wa]').forEach(b=>b.onclick=()=>enviarWa(get(b.dataset.wa)));
+  $$('[data-cp]').forEach(b=>b.onclick=e=>{e.preventDefault();get(b.dataset.cp).comprobante=true;guardar('Comprobante marcado como recibido');intBandeja(C)});
+  $$('[data-no]').forEach(b=>b.onclick=()=>{get(b.dataset.no).estado='rechazada';guardar('Intención marcada como rechazada');modInt($('#admMain'))});
+}
+function enviarWa(i){
+  const dig=(i.contacto||'').replace(/\D/g,'');
+  const msg=`Hola ${i.solicita||''}, le saluda la Oficina Parroquial de la Catedral Nuestra Señora del Carmen. Confirmamos su intención "${i.tipo}" por ${i.por} en la misa del ${fechaLarga(i.fecha)} a las ${i.hora}. Dios le bendiga.`;
+  if(dig.length>=8){try{window.open('https://wa.me/506'+dig.slice(-8)+'?text='+encodeURIComponent(msg),'_blank')}catch(_){ }toast('Se abrió WhatsApp con el mensaje de confirmación')}
+  else toast(i.contacto?'El contacto es un correo: en el sitio real se envía la confirmación por correo':'La persona no dejó contacto: la confirmación queda solo en el panel');
+}
+function listaHTML(f){
+  const conf=S.intenciones.filter(i=>i.fecha===f&&i.estado==='confirmada');
+  const hs=[...new Set([...misasDe(f).map(fmt),...conf.map(i=>i.hora)])];
+  return {n:conf.length,pend:S.intenciones.filter(i=>i.fecha===f&&i.estado==='nueva').length,
+    html:hs.map(h=>{const l=conf.filter(i=>i.hora===h);return`<div class="misa-h">Misa de ${h}</div>${l.length?`<ol>${l.map(i=>`<li>${esc(i.tipo)}: <b>${esc(i.por)}</b></li>`).join('')}</ol>`:'<p class="vacio2" style="padding:6px 0">Sin intenciones.</p>'}`}).join('')};
+}
+function intLista(C){
+  const L=listaHTML(fechaLista);
+  C.innerHTML=`<div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:14px"><div><label>Fecha</label><input type="date" id="fLista" value="${fechaLista}" style="width:auto"></div><button class="btn btn-vino btn-s" id="imprimir">Imprimir lista</button></div>
+  ${L.pend?`<div class="aviso">Hay ${L.pend} intención${L.pend>1?'es':''} sin confirmar para este día: revíselas en la bandeja.</div>`:''}
+  <div class="lista-dia"><p class="desc" style="margin:0">${fechaLarga(fechaLista).replace(/^./,c=>c.toUpperCase())} · ${L.n} intención${L.n===1?'':'es'} confirmada${L.n===1?'':'s'}</p>${L.html}</div>`;
+  $('#fLista').onchange=e=>{fechaLista=e.target.value;intLista(C)};
+  $('#imprimir').onclick=()=>{$('#printArea').innerHTML=`<h1>Intenciones · ${fechaLarga(fechaLista)}</h1><p>Catedral Nuestra Señora del Carmen</p><div class="lista-dia">${L.html}</div>`;document.body.classList.add('imprimir');window.print();setTimeout(()=>document.body.classList.remove('imprimir'),500)};
+}
+function intConfig(C){
+  const B=S.intCfg;
+  C.innerHTML=`<div class="fila2"><div><label>Ofrenda sugerida (colones)</label><input id="cMonto" value="${esc(B.monto)}" placeholder="Ej.: 5 000 · vacío = a definir"></div><div><label>Días de anticipación</label><input id="cAnt" type="number" min="0" max="30" value="${B.anticipacion}"></div></div>
+  <label>Fechas o misas bloqueadas</label><p class="desc" style="margin:0 0 6px">Ese día o esa misa no se podrá elegir en el formulario.</p>
+  <table id="tBloq"><thead><tr><th>Fecha</th><th>Misa</th><th>Motivo</th><th></th></tr></thead><tbody>${B.bloqueos.map(b=>filaBloq(b)).join('')}</tbody></table>
+  <div class="adm-pie"><button class="btn btn-linea btn-s" id="addBloq">+ Bloquear fecha</button><button class="btn btn-vino btn-s" id="gCfg">Guardar cambios</button></div>`;
+  ligarBorrar(C);ligarBloq(C);
+  $('#addBloq').onclick=()=>{$('#tBloq tbody').insertAdjacentHTML('beforeend',filaBloq({fecha:HOY,hora:'todas',motivo:''}));ligarBorrar(C);ligarBloq(C)};
+  $('#gCfg').onclick=()=>{B.monto=$('#cMonto').value.trim();B.anticipacion=Math.max(0,+$('#cAnt').value||0);B.bloqueos=leerTabla('#tBloq').filter(r=>r[0]).map(r=>({fecha:r[0],hora:r[1],motivo:r[2]||'Misa no disponible'}));guardar('Configuración guardada')};
+}
+const opsHora=(f,sel)=>`<option value="todas">Todo el día</option>`+misasDe(f).map(fmt).map(h=>`<option ${h===sel?'selected':''}>${h}</option>`).join('');
+const filaBloq=b=>fila([`<input type="date" value="${b.fecha}">`,`<select>${opsHora(b.fecha,b.hora)}</select>`,`<input value="${esc(b.motivo)}" placeholder="Motivo">`]);
+function ligarBloq(C){C.querySelectorAll('#tBloq tbody tr').forEach(tr=>{const[d,s]=tr.querySelectorAll('input,select');d.onchange=()=>{s.innerHTML=opsHora(d.value,s.value)}})}
+
+/* --- Celebración destacada --- */
+function modDest(M){
+  const D=S.destacada;let afiche=D.afiche;
+  M.innerHTML=`<h4>Celebración destacada</h4><p class="desc">El bloque grande de la portada para la próxima fiesta. Se oculta solo al pasar la fecha de fin.</p>
+  <div class="fila2"><div class="full" style="grid-column:1/-1"><label>Título</label><input id="dT" value="${esc(D.titulo)}"></div></div>
+  <div class="fila2"><div><label>Descripción</label><input id="dD" value="${esc(D.desc)}"></div><div><label>Lugar</label><input id="dL" value="${esc(D.lugar)}"></div></div>
+  <div class="fila3"><div><label>Mostrar desde</label><input type="date" id="dI" value="${D.inicio}"></div><div><label>Hasta</label><input type="date" id="dF" value="${D.fin}"></div><div><label>Afiche</label><input type="file" id="dA" accept="image/*"></div></div>
+  <label>Programa</label><table id="tProg"><thead><tr><th>Fecha</th><th>Actividad</th><th>Detalle y horas</th><th></th></tr></thead><tbody>${D.programa.map(p=>fila([`<input type="date" value="${p.fecha}">`,`<input value="${esc(p.titulo)}">`,`<input value="${esc(p.detalle)}">`])).join('')}</tbody></table>
+  <div class="adm-pie"><button class="btn btn-linea btn-s" id="addP">+ Agregar día</button><button class="btn btn-vino btn-s" id="gD">Guardar y publicar</button></div>`;
+  ligarBorrar(M);
+  $('#addP').onclick=()=>{$('#tProg tbody').insertAdjacentHTML('beforeend',fila([`<input type="date" value="${HOY}">`,'<input>','<input>']));ligarBorrar(M)};
+  $('#dA').onchange=e=>leerImagen(e.target.files[0],u=>{afiche=u;toast('Afiche cargado: pulse Guardar')});
+  $('#gD').onclick=()=>{Object.assign(D,{titulo:$('#dT').value.trim(),desc:$('#dD').value.trim(),lugar:$('#dL').value.trim(),inicio:$('#dI').value,fin:$('#dF').value,afiche,programa:leerTabla('#tProg').filter(r=>r[0]&&r[1]).map(r=>({fecha:r[0],titulo:r[1],detalle:r[2]}))});guardar('Celebración publicada en la portada')};
+}
+function leerImagen(file,cb){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(900,im.width),h=Math.round(im.height*w/im.width);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
+
+/* --- Calendario --- */
+let admMes=MES_ACT;
+function modCal(M){
+  const C=S.cal;
+  M.innerHTML=`<h4>Calendario</h4><p class="desc">El mes en curso siempre se muestra. Active otros meses con el interruptor y edite sus celebraciones.</p>
+  <div class="cal-adm"><div class="meses-l">${MESES.map((n,m)=>`<div class="adm-mes ${m===admMes?'sel':''}" data-m="${m}"><div>${n}<small>${(C.eventos[m]||[]).length} celebr.</small></div><label class="sw" onclick="event.stopPropagation()"><input type="checkbox" data-sw="${m}" ${C.activos.includes(m)||m===MES_ACT?'checked':''} ${m===MES_ACT?'disabled':''}><span></span></label></div>`).join('')}</div>
+  <div><h4 style="font-size:19px">${MESES[admMes]} ${anioDe(admMes)}</h4>
+  <table id="tCal"><thead><tr><th>Día</th><th>Celebración</th><th>Detalle</th><th>Tipo</th><th></th></tr></thead><tbody>${(C.eventos[admMes]||[]).slice().sort((a,b)=>a[0]-b[0]).map(filaCal).join('')}</tbody></table>
+  <div class="adm-pie"><button class="btn btn-linea btn-s" id="addC">+ Agregar</button><button class="btn btn-vino btn-s" id="gC">Guardar cambios</button></div></div></div>`;
+  ligarBorrar(M);
+  const leer=()=>{C.eventos[admMes]=leerTabla('#tCal').filter(r=>r[1]).map(r=>[Math.max(1,Math.min(31,+r[0]||1)),r[1],r[2],r[3]])};
+  $$('.adm-mes').forEach(d=>d.onclick=()=>{leer();admMes=+d.dataset.m;modCal(M)});
+  $$('[data-sw]').forEach(s=>s.onchange=()=>{const m=+s.dataset.sw;C.activos=C.activos.filter(x=>x!==m);if(s.checked)C.activos.push(m);guardar(s.checked?`${MESES[m]} visible en el sitio`:`${MESES[m]} oculto`)});
+  $('#addC').onclick=()=>{$('#tCal tbody').insertAdjacentHTML('beforeend',filaCal([1,'','','fija']));ligarBorrar(M)};
+  $('#gC').onclick=()=>{leer();guardar('Calendario guardado');modCal(M)};
+}
+const filaCal=([d,t,s,k])=>fila([`<input type="number" min="1" max="31" value="${d}" style="width:64px">`,`<input value="${esc(t)}">`,`<input value="${esc(s)}">`,`<select>${Object.entries(TIPO).map(([v,l])=>`<option value="${v}" ${v===k?'selected':''}>${l}</option>`).join('')}</select>`]);
+
+/* --- Horarios especiales --- */
+function modHor(M){
+  M.innerHTML=`<h4>Horarios especiales</h4><p class="desc">Para Semana Santa, Navidad o cualquier cambio temporal. Se anuncian en el sitio 30 días antes y, durante esas fechas, reemplazan los horarios normales de misa en el formulario de intenciones.</p>
+  <table id="tHor"><thead><tr><th>Nombre</th><th>Desde</th><th>Hasta</th><th>Misas (24 h, separadas por coma)</th><th>Nota</th><th></th></tr></thead><tbody>${S.especiales.map(filaHor).join('')}</tbody></table>
+  <div class="adm-pie"><button class="btn btn-linea btn-s" id="addH">+ Agregar horario</button><button class="btn btn-vino btn-s" id="gH">Guardar cambios</button></div>
+  <p class="nota">Ejemplo de misas: 7:00, 12:00, 18:00. Si la casilla queda vacía, se mantienen los horarios normales y solo se publica la nota.</p>`;
+  ligarBorrar(M);
+  $('#addH').onclick=()=>{$('#tHor tbody').insertAdjacentHTML('beforeend',filaHor({nombre:'',desde:HOY,hasta:HOY,misas:'',nota:''}));ligarBorrar(M)};
+  $('#gH').onclick=()=>{S.especiales=leerTabla('#tHor').filter(r=>r[0]&&r[1]&&r[2]).map(r=>({nombre:r[0],desde:r[1],hasta:r[2]<r[1]?r[1]:r[2],misas:r[3],nota:r[4]}));guardar('Horarios especiales guardados')};
+}
+const filaHor=e=>fila([`<input value="${esc(e.nombre)}">`,`<input type="date" value="${e.desde}">`,`<input type="date" value="${e.hasta}">`,`<input value="${esc(e.misas)}" placeholder="7:00, 18:00">`,`<input value="${esc(e.nota)}">`]);
+
+/* --- Metas --- */
+function modMetas(M){
+  M.innerHTML=`<h4>Metas de restauración</h4><p class="desc">Marque cada meta según avance. En el sitio no se muestran montos de dinero.</p>
+  <table id="tMet"><thead><tr><th>Meta</th><th>Descripción</th><th>Estado</th><th></th></tr></thead><tbody>${S.metas.map(filaMeta).join('')}</tbody></table>
+  <div class="adm-pie"><button class="btn btn-linea btn-s" id="addM">+ Agregar meta</button><button class="btn btn-vino btn-s" id="gM">Guardar cambios</button></div>`;
+  ligarBorrar(M);
+  $('#addM').onclick=()=>{$('#tMet tbody').insertAdjacentHTML('beforeend',filaMeta({t:'',d:'',e:'proxima'}));ligarBorrar(M)};
+  $('#gM').onclick=()=>{S.metas=leerTabla('#tMet').filter(r=>r[0]).map(r=>({t:r[0],d:r[1],e:r[2]}));guardar('Metas actualizadas')};
+}
+const filaMeta=m=>fila([`<input value="${esc(m.t)}">`,`<input value="${esc(m.d)}">`,`<select>${Object.entries(EST_M).map(([v,a])=>`<option value="${v}" ${v===m.e?'selected':''}>${a[2]}</option>`).join('')}</select>`]);
+
+/* --- Soporte: datos --- */
+function modDatos(M){
+  const D=S.datos,f=(k,l)=>`<div><label>${l}</label><input id="d_${k}" value="${esc(D[k])}"></div>`;
+  M.innerHTML=`<h4>Datos y pagos</h4><p class="desc">Teléfonos, correo y cuentas para donaciones. Solo Soporte los cambia, con la autorización escrita del párroco.</p>
+  <div class="fila2">${f('tel','Teléfonos')}${f('wa','WhatsApp')}</div><div class="fila2">${f('correo','Correo')}${f('fb','Facebook (enlace)')}</div><div class="fila2">${f('sinpe','SINPE Móvil')}${f('iban','Cuenta IBAN')}</div>
+  <div class="adm-pie"><span></span><button class="btn btn-vino btn-s" id="gDat">Guardar cambios</button></div>`;
+  $('#gDat').onclick=()=>{Object.keys(D).forEach(k=>D[k]=$('#d_'+k).value.trim());guardar('Datos actualizados en todo el sitio')};
+}
+/* --- Soporte: tiempo litúrgico --- */
+function modLit(M){
+  const L=S.liturgico;let img=L.img;
+  M.innerHTML=`<h4>Tiempo litúrgico</h4><p class="desc">Cambia el color, el texto y la imagen de la franja de la portada.</p>
+  <div class="fila3"><div><label>Tiempo</label><select id="lT">${Object.entries(TIEMPOS).map(([k,v])=>`<option value="${k}" ${k===L.tiempo?'selected':''}>${v.n}</option>`).join('')}</select></div><div><label>Título (opcional)</label><input id="lN" value="${esc(L.titulo)}"></div><div><label>Imagen</label><input type="file" id="lI" accept="image/*"></div></div>
+  <label>Texto (opcional)</label><input id="lX" value="${esc(L.texto)}">
+  <div class="adm-pie"><button class="btn btn-linea btn-s" id="lQ">Quitar imagen propia</button><button class="btn btn-vino btn-s" id="gL">Guardar cambios</button></div>`;
+  $('#lI').onchange=e=>leerImagen(e.target.files[0],u=>{img=u;toast('Imagen cargada: pulse Guardar')});
+  $('#lQ').onclick=()=>{img=null;toast('Se usará la imagen predeterminada: pulse Guardar')};
+  $('#gL').onclick=()=>{Object.assign(L,{tiempo:$('#lT').value,titulo:$('#lN').value.trim(),texto:$('#lX').value.trim(),img});guardar('Tiempo litúrgico actualizado')};
+}
+/* --- Soporte: respaldo --- */
+function modResp(M){
+  M.innerHTML=`<h4>Respaldo</h4><p class="desc">En el sitio real el respaldo es automático cada semana. Aquí se puede descargar o restaurar manualmente.</p>
+  <div class="acciones"><button class="btn btn-vino btn-s" id="exp">Descargar respaldo</button><label class="btn btn-linea btn-s" style="margin:0">Restaurar respaldo<input type="file" id="imp" accept="application/json" style="display:none"></label><button class="btn btn-linea btn-s" id="rst">Reiniciar demo</button></div>`;
+  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`respaldo-catedral-${HOY}.json`;a.click();toast('Respaldo descargado')};
+  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.intenciones)throw 0;S=Object.assign(DEFAULT(),d);guardar('Respaldo restaurado')}catch(_){toast('El archivo no es un respaldo válido')}})};
+  let armado=false;$('#rst').onclick=e=>{if(!armado){armado=true;e.target.textContent='Pulse otra vez para confirmar';return}S=DEFAULT();guardar('Demo reiniciada con los datos de ejemplo');modResp(M)};
+}
+/* --- Roles --- */
+function modRoles(M){
+  M.innerHTML=`<h4>Quién hace qué</h4><p class="desc">Cada quien tiene su parte para que el sitio esté siempre al día y seguro.</p>
+  <div class="roles">
+   <div class="rolc ${USER==='oficina'?'yo':''}"><h5>Oficina parroquial</h5><p class="q">El día a día</p><ul>
+     <li>Recibir comprobantes por WhatsApp (con código) y confirmar intenciones</li><li>Imprimir la lista de cada misa</li><li>Bloquear fechas o misas</li><li>Publicar la celebración destacada y su afiche</li><li>Mantener el calendario y activar meses</li><li>Cargar horarios especiales</li><li>Marcar metas de restauración</li></ul></div>
+   <div class="rolc ${USER==='soporte'?'yo':''}"><h5>Soporte · ISCR Tech</h5><p class="q">Lo técnico y lo sensible</p><ul>
+     <li>Cambiar SINPE, IBAN, teléfonos y correo (con autorización del párroco)</li><li>Tiempo litúrgico e imágenes de portada</li><li>Usuarios, contraseñas y permisos</li><li>Respaldos, seguridad y actualizaciones</li><li>Dominio, hosting y pasarela de pago</li><li>Cambios de diseño y nuevas secciones</li><li>Atender errores y capacitar a la oficina</li></ul></div>
+   <div class="rolc"><h5>Señor párroco</h5><p class="q">Aprueba y decide</p><ul>
+     <li>Monto sugerido de la ofrenda</li><li>Metas de la restauración</li><li>Cambios en cuentas de pago</li><li>Textos oficiales y comunicados</li><li>Quién de la oficina tiene acceso</li></ul></div>
+  </div>`;
+}
+
+renderTodo();
+
+</script>
+</body>
+</html>
