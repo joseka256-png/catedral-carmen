@@ -492,6 +492,7 @@ footer .logo-f img{height:62px}
         <div id="formCampos">
           <div class="campos">
             <div class="full"><label for="tipo">Intención</label><select id="tipo"><option>Por el eterno descanso</option><option>Acción de gracias</option><option>Por la salud</option><option>Cumpleaños</option><option>Aniversario</option><option>Otra intención</option></select></div>
+            <div class="full" id="otraWrap" style="display:none"><label for="tipoOtra">Escriba la intención</label><input id="tipoOtra" placeholder="Ej.: Por el éxito en los exámenes de Ana"></div>
             <div class="full"><label for="porQuien">Se ofrece por</label><input id="porQuien" placeholder="Nombre o nombres"></div>
             <div><label for="fecha">Fecha</label><input type="date" id="fecha"></div>
             <div><label for="hora">Misa</label><select id="hora"></select></div>
@@ -600,6 +601,15 @@ footer .logo-f img{height:62px}
   </div>
 </div>
 
+<div class="modal" id="boleta" style="z-index:90">
+  <div class="caja" style="max-width:460px">
+    <button class="cerrar" data-cerrar>×</button>
+    <h3>Boleta de la intención</h3>
+    <p class="desc" style="color:var(--gris);margin:0 0 14px">Comprobante para entregar a la persona: impreso en la oficina o enviado por WhatsApp.</p>
+    <div id="bolCont"></div>
+    <div class="acciones" style="margin-top:18px"><button class="btn btn-vino btn-s" id="bolImp">Imprimir</button><button class="btn btn-linea btn-s" id="bolWa">Enviar por WhatsApp</button></div>
+  </div>
+</div>
 <div id="printArea"></div>
 
 <div class="toast" id="toast"></div>
@@ -643,9 +653,9 @@ const TIEMPOS={adviento:{n:'Adviento',c:'#4B2A66',t:'Preparamos el corazón para
 function DEFAULT(){return{
   cal:{activos:[MES_ACT],eventos:clone(BASE_CAL)},
   intenciones:[
-    {id:1,creada:HOY,tipo:'Por el eterno descanso',por:'Juan Pérez Mora',fecha:HOY,hora:'6:00 p.m.',solicita:'Ana Pérez',contacto:'8888-0000',metodo:'SINPE Móvil',codigo:'INT-0001',origen:'web',comprobante:true,estado:'nueva'},
-    {id:2,creada:HOY,tipo:'Acción de gracias',por:'Familia Solano Brenes',fecha:HOY,hora:'6:00 p.m.',solicita:'Carlos Solano',contacto:'8777-1111',metodo:'SINPE Móvil',codigo:'INT-0002',origen:'web',comprobante:true,estado:'confirmada'},
-    {id:3,creada:HOY,tipo:'Por la salud',por:'Rosa Méndez Quirós',fecha:sumaDias(HOY,1),hora:'7:00 a.m.',solicita:'Luis Méndez',contacto:'luis@ejemplo.com',metodo:'Tarjeta en línea',codigo:'INT-0003',origen:'web',comprobante:false,estado:'nueva'}],
+    {id:1,creada:HOY,tipo:'Por el eterno descanso',por:'Juan Pérez Mora',fecha:HOY,hora:'6:00 p.m.',solicita:'Ana Pérez',contacto:'8888-0000',metodo:'SINPE Móvil',codigo:'INT-01',origen:'web',comprobante:true,estado:'nueva'},
+    {id:2,creada:HOY,tipo:'Acción de gracias',por:'Familia Solano Brenes',fecha:HOY,hora:'6:00 p.m.',solicita:'Carlos Solano',contacto:'8777-1111',metodo:'SINPE Móvil',codigo:'INT-02',origen:'web',comprobante:true,estado:'confirmada'},
+    {id:3,creada:HOY,tipo:'Por la salud',por:'Rosa Méndez Quirós',fecha:sumaDias(HOY,1),hora:'7:00 a.m.',solicita:'Luis Méndez',contacto:'luis@ejemplo.com',metodo:'Tarjeta en línea',codigo:'INT-03',origen:'web',comprobante:false,estado:'nueva'}],
   seq:3,
   intCfg:{monto:'',anticipacion:2,bloqueos:[{fecha:'2027-03-26',hora:'todas',motivo:'Viernes Santo: no se celebra misa'}]},
   destacada:{titulo:'Triduo y Fiesta de la Inmaculada Concepción',desc:'La Filial de la Inmaculada Concepción le invita del 5 al 8 de diciembre.',lugar:'Capilla al costado sur del Fello Meza',inicio:'2026-12-05',fin:'2026-12-08',afiche:null,programa:[
@@ -658,7 +668,7 @@ function DEFAULT(){return{
   datos:{tel:'2551-XXXX · 2552-XXXX',wa:'8XXX-XXXX',correo:'oficina@ejemplo.org',sinpe:'8XXX-XXXX',iban:'CR00 0000 0000 0000 0000 00',fb:'https://www.facebook.com/cnscarmencartago'},
   liturgico:{tiempo:'adviento',titulo:'',texto:'',img:null}
 }}
-const CLAVE='catedral_demo_v3_2';
+const CLAVE='catedral_demo_v3_3';
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(CLAVE));if(d&&d.intenciones)return Object.assign(DEFAULT(),d)}catch(_){ }return DEFAULT()})();
 function guardar(msg){try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(_){toast('No se pudo guardar (imagen muy pesada o almacenamiento lleno)');return false}renderTodo();if(msg)toast(msg);return true}
 
@@ -734,12 +744,15 @@ function horas(){
   $('#hora').innerHTML=ops.length?ops.map(h=>`<option>${h}</option>`).join(''):'<option value="">Sin misas disponibles</option>';
 }
 fI.onchange=horas;
+$('#tipo').onchange=()=>{const o=$('#tipo').value==='Otra intención';$('#otraWrap').style.display=o?'':'none';if(o)$('#tipoOtra').focus()};
+const tipoWeb=()=>$('#tipo').value==='Otra intención'?($('#tipoOtra').value.trim()||''):$('#tipo').value;
 $('#formInt').onsubmit=e=>{
   e.preventDefault();const q=$('#porQuien').value.trim();
   if(!q){$('#porQuien').focus();toast('Escriba por quién se ofrece la misa');return}
   if(!$('#hora').value){toast('Elija una fecha con misas disponibles');return}
+  if(!tipoWeb()){$('#tipoOtra').focus();toast('Escriba la intención');return}
   S.seq=(S.seq||S.intenciones.length)+1;
-  const it={id:Date.now(),creada:HOY,tipo:$('#tipo').value,por:q,fecha:fI.value,hora:$('#hora').value,solicita:$('#solicita').value.trim(),contacto:$('#contacto').value.trim(),metodo:$('#metodo').value,codigo:'INT-'+String(S.seq).padStart(4,'0'),origen:'web',comprobante:false,estado:'nueva'};
+  const it={id:Date.now(),creada:HOY,tipo:tipoWeb(),por:q,fecha:fI.value,hora:$('#hora').value,solicita:$('#solicita').value.trim(),contacto:$('#contacto').value.trim(),metodo:$('#metodo').value,codigo:'INT-'+String(S.seq).padStart(2,'0'),origen:'web',comprobante:false,estado:'nueva'};
   S.intenciones.push(it);guardar();
   $('#resumen').innerHTML=`<div><span>Código</span><b>${it.codigo}</b></div><div><span>Intención</span><b>${esc(it.tipo)}</b></div><div><span>Por</span><b>${esc(it.por)}</b></div><div><span>Misa</span><b>${fechaLarga(it.fecha)}, ${it.hora}</b></div><div><span>Ofrenda</span><b>${it.metodo}</b></div>`;
   $('#waBox').innerHTML=it.metodo==='SINPE Móvil'?`<div class="aviso" style="text-align:left">Último paso: envíe la foto del comprobante de SINPE por WhatsApp a la oficina con su código <b>${it.codigo}</b>.</div><button class="btn btn-vino" type="button" id="btnWa" style="width:100%;margin-bottom:12px">Enviar comprobante por WhatsApp</button>`:'<p class="nota">El pago con tarjeta se confirma automáticamente.</p>';
@@ -747,7 +760,7 @@ $('#formInt').onsubmit=e=>{
   $('#formCampos').style.display='none';$('#confirm').style.display='block';
   toast('Demo: la intención ya llegó a la bandeja del panel');
 };
-$('#otra').onclick=()=>{$('#formInt').reset();fI.value='';renderForm();$('#formCampos').style.display='block';$('#confirm').style.display='none'};
+$('#otra').onclick=()=>{$('#formInt').reset();$('#otraWrap').style.display='none';fI.value='';renderForm();$('#formCampos').style.display='block';$('#confirm').style.display='none'};
 
 function abrirWaParroquia(txt){
   const dig=(S.datos.wa||'').replace(/\D/g,'');
@@ -800,7 +813,7 @@ function navBadges(){const n=S.intenciones.filter(i=>i.estado==='nueva').length;
 function abrirMod(id){
   MOD=id;$$('#admNav button').forEach(b=>b.classList.toggle('sel',b.dataset.mod===id));
   const m=MODS.find(x=>x.id===id);const M=$('#admMain');M.scrollTop=0;
-  if(!m.r.includes(USER)){M.innerHTML=`<h4>${m.t}</h4><div class="aviso">Este módulo lo maneja <b>Soporte técnico · ISCR Tech</b>. Si necesita un cambio aquí, escríbanos por WhatsApp y lo hacemos por usted.</div><p class="desc">Así se protege la información sensible, como las cuentas de pago, y se evita que un cambio por error afecte todo el sitio.</p>`;return}
+  if(!m.r.includes(USER)){M.innerHTML=`<h4>${m.t}</h4><div class="aviso">Este módulo lo maneja <b>Soporte técnico · ISCR Tech</b>. Si necesita un cambio aquí, <a href="https://wa.me/50686901930?text=Hola%20ISCR%20Tech%2C%20necesito%20un%20cambio%20en%20el%20sitio%20de%20la%20Catedral%20del%20Carmen." target="_blank" rel="noopener">escríbanos por WhatsApp al 8690-1930</a> y lo hacemos por usted.</div><p class="desc">Así se protege la información sensible, como las cuentas de pago, y se evita que un cambio por error afecte todo el sitio.</p>`;return}
   ({int:modInt,dest:modDest,cal:modCal,hor:modHor,metas:modMetas,datos:modDatos,lit:modLit,resp:modResp,roles:modRoles})[id](M);
 }
 const fila=(cells)=>`<tr>${cells.map(c=>`<td>${c}</td>`).join('')}<td><button class="borrar" title="Eliminar">×</button></td></tr>`;
@@ -819,7 +832,7 @@ function modInt(M){
 function intBandeja(C){
   const c=k=>S.intenciones.filter(i=>k==='todas'||i.estado===k).length;
   const L=S.intenciones.filter(i=>(filtro==='todas'||i.estado===filtro)&&(!busca||(i.codigo+' '+i.por+' '+i.solicita).toLowerCase().includes(busca.toLowerCase()))).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
-  C.innerHTML=`<input id="busca" placeholder="Buscar por código (INT-0457) o nombre" value="${esc(busca)}" style="margin-bottom:12px"><div class="filtros">${[['nueva','Nuevas'],['confirmada','Confirmadas'],['rechazada','Rechazadas'],['todas','Todas']].map(([k,l])=>`<button data-f="${k}" class="${k===filtro?'on':''}">${l} (${c(k)})</button>`).join('')}</div>`+
+  C.innerHTML=`<input id="busca" placeholder="Buscar por código (INT-12) o nombre" value="${esc(busca)}" style="margin-bottom:12px"><div class="filtros">${[['nueva','Nuevas'],['confirmada','Confirmadas'],['rechazada','Rechazadas'],['todas','Todas']].map(([k,l])=>`<button data-f="${k}" class="${k===filtro?'on':''}">${l} (${c(k)})</button>`).join('')}</div>`+
   (L.length?L.map(i=>`<div class="tarj"><div class="cuando">${deIso(i.fecha).getDate()} ${MESES[deIso(i.fecha).getMonth()].slice(0,3)}<small>${DS[deIso(i.fecha).getDay()]} · ${i.hora}</small></div>
    <div class="que"><span class="est-b est-${i.estado}">${i.estado}</span> <span class="est-b" style="color:var(--gris);border-color:var(--linea)">${i.codigo||''}</span> <span class="est-b" style="color:var(--vino);border-color:var(--linea)">${i.origen==='oficina'?'Oficina':'Web'}</span> <b>${esc(i.tipo)}: ${esc(i.por)}</b><div>Solicita ${esc(i.solicita||'—')} · ${esc(i.contacto||'sin contacto')} · ${esc(i.metodo)}${i.origen==='oficina'?' · recibida en la oficina':''}${i.origen!=='oficina'&&i.metodo==='SINPE Móvil'?(i.comprobante?' · <span style="color:#2f6b3a">✓ comprobante recibido por WhatsApp</span>':` · <i style="color:#9a6a12">comprobante pendiente</i> · <a href="#" data-cp="${i.id}">marcar recibido</a>`):i.origen==='oficina'?'':' · pagado en línea'}</div></div>
    <div class="acc">${i.estado!=='confirmada'?`<button class="btn btn-vino btn-s" data-ok="${i.id}">Confirmar</button>`:`<button class="btn btn-linea btn-s" data-wa="${i.id}">WhatsApp</button>`}<button class="btn btn-linea btn-s" data-bol="${i.id}">Boleta</button>${i.estado!=='rechazada'?`<button class="btn btn-linea btn-s" data-no="${i.id}">Rechazar</button>`:''}</div></div>`).join(''):'<div class="vacio2">No hay intenciones en esta bandeja.</div>');
@@ -856,6 +869,7 @@ function intLista(C){
 function intNueva(C){
   C.innerHTML=`<p class="desc" style="margin-top:0">Para intenciones que se reciben en persona. Quedan en la misma bandeja y en la lista del día junto con las de la página web.</p>
   <div class="fila2"><div><label>Intención</label><select id="nTipo">${['Por el eterno descanso','Acción de gracias','Por la salud','Cumpleaños','Aniversario','Otra intención'].map(t=>`<option>${t}</option>`).join('')}</select></div><div><label>Se ofrece por</label><input id="nPor" placeholder="Nombre o nombres"></div></div>
+  <div id="nOtraWrap" style="display:none;margin-bottom:14px"><label>Escriba la intención</label><input id="nOtra" placeholder="Ej.: Por el éxito en los exámenes de Ana"></div>
   <div class="fila3"><div><label>Fecha</label><input type="date" id="nFecha" value="${HOY}" min="${HOY}"></div><div><label>Misa</label><select id="nHora"></select></div><div><label>Solicitante</label><input id="nSol"></div></div>
   <div class="fila3"><div><label>Teléfono (opcional)</label><input id="nCon"></div><div><label>Forma de pago</label><select id="nPago"><option>Efectivo</option><option>SINPE Móvil</option><option>Tarjeta (datáfono)</option></select></div><div><label>Monto recibido (₡)</label><input id="nMonto" inputmode="numeric" placeholder="${esc(S.intCfg.monto||'')}"></div></div>
   <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--txt);font-size:17px"><input type="checkbox" id="nOk" checked style="width:auto"> Ofrenda recibida: dejar la intención confirmada</label>
@@ -864,12 +878,15 @@ function intNueva(C){
   const hs=()=>{const f=$('#nFecha').value;$('#nHora').innerHTML=misasDe(f).map(fmt).map(h=>`<option>${h}${bloqueo(f,h)?' (bloqueada)':''}</option>`).join('')||'<option value="">Sin misas</option>';
     const b=bloqueo(f,'todas');$('#nAviso').innerHTML=b?`<div class="aviso">Ese día está bloqueado: ${esc(b.motivo)}</div>`:''};
   $('#nFecha').onchange=hs;hs();
+  $('#nTipo').onchange=()=>{const o=$('#nTipo').value==='Otra intención';$('#nOtraWrap').style.display=o?'':'none';if(o)$('#nOtra').focus()};
   $('#nGuardar').onclick=()=>{
     const por=$('#nPor').value.trim(),hora=$('#nHora').value.replace(' (bloqueada)','');
     if(!por){$('#nPor').focus();toast('Escriba por quién se ofrece');return}
     if(!hora){toast('Elija una fecha con misas');return}
+    const tipo=$('#nTipo').value==='Otra intención'?$('#nOtra').value.trim():$('#nTipo').value;
+    if(!tipo){$('#nOtra').focus();toast('Escriba la intención');return}
     S.seq=(S.seq||S.intenciones.length)+1;
-    const it={id:Date.now(),creada:HOY,tipo:$('#nTipo').value,por,fecha:$('#nFecha').value,hora,solicita:$('#nSol').value.trim(),contacto:$('#nCon').value.trim(),metodo:$('#nPago').value,monto:$('#nMonto').value.trim(),codigo:'INT-'+String(S.seq).padStart(4,'0'),origen:'oficina',comprobante:true,estado:$('#nOk').checked?'confirmada':'nueva'};
+    const it={id:Date.now(),creada:HOY,tipo,por,fecha:$('#nFecha').value,hora,solicita:$('#nSol').value.trim(),contacto:$('#nCon').value.trim(),metodo:$('#nPago').value,monto:$('#nMonto').value.trim(),codigo:'INT-'+String(S.seq).padStart(2,'0'),origen:'oficina',comprobante:true,estado:$('#nOk').checked?'confirmada':'nueva'};
     S.intenciones.push(it);guardar('Intención '+it.codigo+' registrada');
     C.innerHTML=`<div class="aviso">Intención <b>${it.codigo}</b> registrada: ${esc(it.tipo)} por ${esc(it.por)}, ${fechaLarga(it.fecha)} a las ${it.hora}.</div>
     <div class="acciones"><button class="btn btn-vino btn-s" id="nBol">Imprimir boleta</button><button class="btn btn-linea btn-s" id="nOtra">Registrar otra</button></div>`;
@@ -877,9 +894,17 @@ function intNueva(C){
   };
 }
 function imprimir(html){$('#printArea').innerHTML=html;document.body.classList.add('imprimir');window.print();setTimeout(()=>document.body.classList.remove('imprimir'),500)}
-function imprimirBoleta(i){
-  imprimir(`<div style="max-width:380px;border:1px solid #999;padding:18px"><h1 style="font-size:20px;margin:0">Catedral Nuestra Señora del Carmen</h1><p style="margin:0 0 10px">Oficina parroquial · Intención de misa</p>
+function boletaHTML(i){
+  return (`<div style="max-width:380px;border:1px solid #999;padding:18px"><h1 style="font-size:20px;margin:0">Catedral Nuestra Señora del Carmen</h1><p style="margin:0 0 10px">Oficina parroquial · Intención de misa</p>
   <p><b>Código:</b> ${i.codigo}<br><b>Intención:</b> ${esc(i.tipo)}<br><b>Por:</b> ${esc(i.por)}<br><b>Misa:</b> ${fechaLarga(i.fecha)}, ${i.hora}<br><b>Solicita:</b> ${esc(i.solicita||'—')}<br><b>Ofrenda:</b> ${esc(i.metodo)}${i.monto?' · ₡'+esc(i.monto):''}<br><b>Estado:</b> ${i.estado}</p><p style="font-style:italic;margin:0">Dios le bendiga.</p></div>`);
+}
+function imprimirBoleta(i){
+  $('#bolCont').innerHTML=boletaHTML(i);
+  const dig=(i.contacto||'').replace(/\D/g,'');
+  $('#bolWa').style.display=dig.length>=8?'':'none';
+  $('#bolImp').onclick=()=>imprimir(boletaHTML(i));
+  $('#bolWa').onclick=()=>{const t=`Catedral Nuestra Señora del Carmen · Intención ${i.codigo}\n${i.tipo} por ${i.por}\nMisa: ${fechaLarga(i.fecha)}, ${i.hora}\nEstado: ${i.estado}. Dios le bendiga.`;try{window.open('https://wa.me/506'+dig.slice(-8)+'?text='+encodeURIComponent(t),'_blank')}catch(_){ }toast('Se abrió WhatsApp con la boleta para la persona')};
+  abrir('#boleta');
 }
 function intConfig(C){
   const B=S.intCfg;
@@ -986,7 +1011,7 @@ function modRoles(M){
    <div class="rolc ${USER==='oficina'?'yo':''}"><h5>Oficina parroquial</h5><p class="q">El día a día</p><ul>
      <li>Recibir comprobantes por WhatsApp (con código) y confirmar intenciones</li><li>Registrar las intenciones que llegan en persona e imprimir su boleta</li><li>Imprimir la lista de cada misa</li><li>Bloquear fechas o misas</li><li>Publicar la celebración destacada y su afiche</li><li>Mantener el calendario y activar meses</li><li>Cargar horarios especiales</li><li>Marcar metas de restauración</li></ul></div>
    <div class="rolc ${USER==='soporte'?'yo':''}"><h5>Soporte · ISCR Tech</h5><p class="q">Lo técnico y lo sensible</p><ul>
-     <li>Cambiar SINPE, IBAN, teléfonos y correo (con autorización del párroco)</li><li>Tiempo litúrgico e imágenes de portada</li><li>Usuarios, contraseñas y permisos</li><li>Respaldos, seguridad y actualizaciones</li><li>Dominio, hosting y pasarela de pago</li><li>Cambios de diseño y nuevas secciones</li><li>Atender errores y capacitar a la oficina</li></ul></div>
+     <li>Cambiar SINPE, IBAN, teléfonos y correo (con autorización del párroco)</li><li>Tiempo litúrgico e imágenes de portada</li><li>Usuarios, contraseñas y permisos</li><li>Respaldos, seguridad y actualizaciones</li><li>Dominio, hosting y pasarela de pago</li><li>Cambios de diseño y nuevas secciones</li><li>Atender errores y capacitar a la oficina</li></ul><a class="btn btn-vino btn-s" href="https://wa.me/50686901930?text=Hola%20ISCR%20Tech%2C%20necesito%20soporte%20con%20el%20sitio%20de%20la%20Catedral%20del%20Carmen." target="_blank" rel="noopener" style="margin-top:14px;width:100%">WhatsApp soporte · 8690-1930</a></div>
    <div class="rolc"><h5>Señor párroco</h5><p class="q">Aprueba y decide</p><ul>
      <li>Monto sugerido de la ofrenda</li><li>Metas de la restauración</li><li>Cambios en cuentas de pago</li><li>Textos oficiales y comunicados</li><li>Quién de la oficina tiene acceso</li></ul></div>
   </div>`;
